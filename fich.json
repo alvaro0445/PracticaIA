@@ -1,0 +1,546 @@
+{
+
+    "Lineas_horarios": {
+            "Linea1": [
+            {
+                    "inicio": "05:00",
+                    "fin": "06:00",
+                    "frecuencia_min": 10
+                },
+                {
+                    "inicio": "06:00",
+                    "fin": "09:30",
+                    "frecuencia_min": 5
+
+                },
+                {
+                    "inicio": "09:30",
+                    "fin": "14:30",
+                    "frecuencia_min": 15
+                },
+                {
+                    "inicio": "14:30",
+                    "fin": "17:00",
+                    "frecuencia_min": 10
+                },
+                {
+                    "inicio": "17:00",
+                    "fin": "21:00",
+                    "frecuencia_min": 5
+                },
+                {
+                    "inicio": "21:00",
+                    "fin": "22:30",
+                    "frecuencia_min": 10
+                },
+                {
+                    "inicio": "22:30",
+                    "fin": "24:00",
+                    "frecuencia_min": 15
+                }
+            ],
+            "Linea2": [
+                {
+                    "inicio": "05:00",
+                    "fin": "06:00",
+                    "frecuencia_min": 10
+                },
+                {
+                    "inicio": "06:00",
+                    "fin": "09:30",
+                    "frecuencia_min": 5
+                },
+                {
+                    "inicio": "09:30",
+                    "fin": "14:30",
+                    "frecuencia_min": 15
+                },
+                {
+                    "inicio": "14:30",
+                    "fin": "17:00",
+                    "frecuencia_min": 10
+                },
+                {
+                    "inicio": "17:00",
+                    "fin": "21:00",
+                    "frecuencia_min": 5
+                },
+                {
+                    "inicio": "21:00",
+                    "fin": "22:30",
+                    "frecuencia_min": 10
+                },
+                {
+                    "inicio": "22:30",
+                    "fin": "24:00",
+                    "frecuencia_min": 15
+                }
+            ],
+            "Linea3": [
+                 {
+                    "inicio": "05:00",
+                    "fin": "06:00",
+                    "frecuencia_min": 15
+                },
+                {
+                    "inicio": "06:00",
+                    "fin": "09:30",
+                    "frecuencia_min": 5
+                },
+                {
+                    "inicio": "09:30",
+                    "fin": "17:00",
+                    "frecuencia_min": 15
+                },
+                {
+                    "inicio": "17:00",
+                    "fin": "21:00",
+                    "frecuencia_min": 5
+                },
+                {
+                    "inicio": "21:00",
+                    "fin": "23:45",
+                    "frecuencia_min": 15
+                },
+                {
+                    "inicio": "23:45",
+                    "fin": "23:55",
+                    "frecuencia_min": 10
+                }
+            ]
+    },
+    "estaciones": {
+  
+    "Talleres": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.759675, "lon": -100.368380},
+        "es_subterranea": false,
+        "accesible": false,
+        "conexiones": {
+            "San Bernabe": {"linea_horario": "Linea1", "tiempo_base": 2}
+        }
+    },
+
+    "San Bernabe": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.748543, "lon": -100.361961},
+        "es_subterranea": false,
+        "accesible": true,
+        "conexiones": {
+            "Talleres": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Unidad Modelo": {"linea_horario": "Linea1", "tiempo_base": 2}
+        }
+    },
+    
+  "Unidad Modelo": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.741545, "lon": -100.355800},
+        "es_subterranea": false,
+        "accesible": false,
+        "conexiones": {
+            "San Bernabe": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Aztlan": {"linea_horario": "Linea1", "tiempo_base": 2}
+        }
+    },
+    
+    "Aztlan": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.732222, "lon": -100.347500},
+        "es_subterranea": false,
+        "accesible": true,
+        "conexiones": {
+            "Unidad Modelo": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Penitenciaria": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+
+    "Penitenciaria": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.723333, "lon": -100.342500},
+        "es_subterranea": false,
+        "accesible": false,
+        "conexiones": {
+            "Aztlan": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Alfonso Reyes": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+
+   "Alfonso Reyes": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.715613, "lon": -100.343041},
+        "es_subterranea": false,
+        "accesible": false,
+        "conexiones": {
+            "Penitenciaria": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Mitras": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+    
+    "Mitras": {
+        "lineas": ["L1"],
+        "coordenadas":{"lat": 25.705990, "lon": -100.345018},
+        "es_subterranea": false,
+        "accesible": true,
+        "conexiones": {
+            "Alfonso Reyes": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Simon Bolivar": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+ 
+    "Simon Bolivar": {
+        "lineas": ["L1"],
+        "coordenadas":{"lat": 25.698286, "lon": -100.343886},
+        "es_subterranea": false,
+        "accesible": false,
+        "conexiones": {
+            "Mitras": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Hospital": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+
+    "Hospital": {
+        "lineas": ["L1"],
+        "coordenadas":{"lat": 25.691943, "lon": -100.346656},
+        "es_subterranea": false,
+        "accesible": true,
+        "conexiones": {
+            "Simon Bolivar": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Edison": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+    
+    
+    "Edison": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.686839, "lon": -100.334491},
+        "es_subterranea": false,
+        "accesible": true,
+        "conexiones": {
+            "Hospital": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Central": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+
+
+    "Central": {
+        "lineas": ["L1"],
+        "coordenadas": {"lat": 25.689043, "lon": -100.323893},
+        "es_subterranea": false,
+        "accesible": true,
+        "conexiones": {
+            "Edison": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Cuauhtemoc": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+
+
+    "Cuauhtemoc": {
+        "lineas": ["L1", "L2"],
+        "coordenadas": {"lat": 25.686119, "lon": -100.319466},
+        "es_subterranea": true,
+        "accesible": true,
+        "conexiones": {
+            "Central": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Del Golfo": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "General Anaya": {"linea_horario": "Linea2", "tiempo_base": 2},
+            "Alameda": {"linea_horario": "Linea2", "tiempo_base": 2}
+        }
+    },
+       
+    "Del Golfo": {
+        "lineas": ["L1"],
+        "coordenadas":{"lat": 25.685120, "lon": -100.306630},
+        "es_subterranea": false,
+        "accesible": true,
+        "conexiones": {
+            "Cuauhtemoc": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Felix U. Gomez": {"linea_horario": "Linea1", "tiempo_base": 2}
+
+        }
+    },
+
+    "Felix U. Gomez": {
+        "lineas": ["L1","L3"],
+        "coordenadas":{"lat": 25.683889, "lon": -100.296667},
+        "es_subterranea": false,
+        "accesible": false,
+        "conexiones": {
+            "Del Golfo": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Parque Fundidora": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Metalurgicos": {"linea_horario": "Linea3", "tiempo_base": 2},
+            "Colonia Obrera": {"linea_horario": "Linea3", "tiempo_base": 2}
+
+        }
+    },
+      
+    "Parque Fundidora": {
+      "lineas": ["L1"],
+      "coordenadas": {"lat": 25.683611, "lon": -100.288056},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Felix U. Gomez": {"linea_horario": "Linea1", "tiempo_base": 2},
+        "Y Griega": {"linea_horario": "Linea1", "tiempo_base": 2}
+      }
+    },
+    
+    "Y Griega": {
+      "lineas": ["L1"],
+      "coordenadas": {"lat": 25.683333, "lon": -100.279444},
+      "es_subterranea": false,
+      "accesible": true,
+      "conexiones": {
+        "Parque Fundidora": {"linea_horario": "Linea1", "tiempo_base": 2},
+        "Eloy Cavazos": {"linea_horario": "Linea1", "tiempo_base": 2}
+      }
+    },
+
+    "Eloy Cavazos": {
+      "lineas": ["L1"],
+      "coordenadas": {"lat": 25.680600, "lon": -100.264700},
+      "es_subterranea": false,
+      "accesible": true,
+      "conexiones": {
+        "Y Griega": {"linea_horario": "Linea1", "tiempo_base": 2},
+        "Lerdo de Tejeda": {"linea_horario": "Linea1", "tiempo_base": 2}
+      }
+    },
+
+    "Lerdo de Tejeda": {
+      "lineas": ["L1"],
+      "coordenadas": {"lat": 25.679722, "lon": -100.252778},
+      "es_subterranea": false,
+      "accesible": true,
+      "conexiones": {
+        "Eloy Cavazos": {"linea_horario": "Linea1", "tiempo_base": 2},
+        "Exposicion": {"linea_horario": "Linea1", "tiempo_base": 2}
+      }
+    },
+
+    "Exposicion": {
+      "lineas": ["L1"],
+      "coordenadas": {"lat": 25.679444, "lon": -100.245556},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Lerdo de Tejeda": {"linea_horario": "Linea1", "tiempo_base": 2}
+      }
+    },
+
+
+  "Sendero": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.768867, "lon": -100.294344},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Santiago Tapia": {"linea_horario": "Linea2", "tiempo_base": 2}
+      }
+    },
+
+    "Santiago Tapia": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.759428, "lon": -100.298214},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Sendero": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "San Nicolas": {"linea_horario": "Linea2", "tiempo_base": 2}
+      }
+    },
+
+    "San Nicolas": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.753195, "lon": -100.300529},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Santiago Tapia": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "Anahuac": {"linea_horario": "Linea2", "tiempo_base": 2}
+      }
+    },
+
+    "Anahuac": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.739888, "lon": -100.303966},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "San Nicolas": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "Universidad": {"linea_horario": "Linea2", "tiempo_base": 3}
+      }
+    },
+
+    "Universidad": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.725125, "lon": -100.310615},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Anahuac": {"linea_horario": "Linea2", "tiempo_base": 3},
+        "Niños Heroes": {"linea_horario": "Linea2", "tiempo_base": 2}
+      }
+    },
+
+    "Niños Heroes": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.716645, "lon": -100.313655},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Universidad": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "Regina": {"linea_horario": "Linea2", "tiempo_base": 2}
+      }
+    },
+
+    "Regina": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.707865, "lon": -100.316635},
+      "es_subterranea": true,
+      "accesible": true,
+      "conexiones": {
+        "Niños Heroes": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "General Anaya": {"linea_horario": "Linea2", "tiempo_base": 2}
+      }
+    },
+
+    "General Anaya": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.696828, "lon": -100.319580},
+      "es_subterranea": true,
+      "accesible": false,
+      "conexiones": {
+        "Regina": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "Cuauhtemoc": {"linea_horario": "Linea2", "tiempo_base": 2}
+      }
+    },
+
+    "Alameda": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.676815, "lon": -100.319641},
+      "es_subterranea": true,
+      "accesible": false,
+      "conexiones": {
+        "Cuauhtemoc": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "Fundadores": {"linea_horario": "Linea2", "tiempo_base": 1}
+      }
+    },
+
+    "Fundadores": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.672220, "lon": -100.318760},
+      "es_subterranea": true,
+      "accesible": false,
+      "conexiones": {
+        "Alameda": {"linea_horario": "Linea2", "tiempo_base": 1},
+        "Padre Mier": {"linea_horario": "Linea2", "tiempo_base": 1}
+      }
+    },
+
+    "Padre Mier": {
+      "lineas": ["L2"],
+      "coordenadas": {"lat": 25.668880, "lon": -100.315440},
+      "es_subterranea": true,
+      "accesible": false,
+      "conexiones": {
+        "Fundadores": {"linea_horario": "Linea2", "tiempo_base": 1},
+        "General I. Zaragoza": {"linea_horario": "Linea2", "tiempo_base": 1}
+      }
+    },
+  
+    "General I. Zaragoza": {
+      "lineas": ["L2", "L3"],
+      "coordenadas": {"lat": 25.667778, "lon": -100.310278},
+      "es_subterranea": true,
+      "accesible": false,
+      "conexiones": {
+        "Padre Mier": {"linea_horario": "Linea2", "tiempo_base": 1},
+        "Santa Lucia": {"linea_horario": "Linea3", "tiempo_base": 2}
+      }
+    },
+
+    "Hospital Metropolitano": {
+      "lineas": ["L3"],
+      "coordenadas": {"lat": 25.713760, "lon": -100.273590},
+      "es_subterranea": false,
+      "accesible": true,
+      "conexiones": {
+        "Los Angeles": {"linea_horario": "Linea3", "tiempo_base": 2}
+      }
+    },
+
+    "Los Angeles": {
+      "lineas": ["L3"],
+      "coordenadas": {"lat": 25.708120, "lon": -100.281710},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Hospital Metropolitano": {"linea_horario": "Linea3", "tiempo_base": 2},
+        "Ruiz Cortines": {"linea_horario": "Linea3", "tiempo_base": 2}
+      }
+    },
+
+    "Ruiz Cortines": {
+      "lineas": ["L3"],
+      "coordenadas": {"lat": 25.703750, "lon": -100.287960},
+      "es_subterranea": false,
+      "accesible": true,
+      "conexiones": {
+        "Los Angeles": {"linea_horario": "Linea3", "tiempo_base": 2},
+        "Colonia Moderna": {"linea_horario": "Linea3", "tiempo_base": 1}
+      }
+    },
+
+    "Colonia Moderna": {
+      "lineas": ["L3"],
+      "coordenadas": {"lat": 25.700460, "lon": -100.292600},
+      "es_subterranea": false,
+      "accesible": true,
+      "conexiones": {
+        "Ruiz Cortines": {"linea_horario": "Linea3", "tiempo_base": 1},
+        "Metalúrgicos": {"linea_horario": "Linea3", "tiempo_base": 2}
+      }
+    },
+
+    "Metalurgicos": {
+      "lineas": ["L3"],
+      "coordenadas": {"lat": 25.689960, "lon": -100.295980},
+      "es_subterranea": false,
+      "accesible": true,
+      "conexiones": {
+        "Colonia Moderna": {"linea_horario": "Linea3", "tiempo_base": 2},
+        "Felix U. Gomez": {"linea_horario": "Linea3", "tiempo_base": 2}
+      }
+    },
+
+    "Colonia Obrera": {
+      "lineas": ["L3"],
+      "coordenadas": {"lat": 25.678272, "lon": -100.297250},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Felix U. Gomez": {"linea_horario": "Linea3", "tiempo_base": 2},
+        "Santa Lucia": {"linea_horario": "Linea3", "tiempo_base": 2}
+      }
+    },
+
+    "Santa Lucia": {
+      "lineas": ["L3"],
+      "coordenadas": {"lat": 25.671400, "lon": -100.298550},
+      "es_subterranea": false,
+      "accesible": false,
+      "conexiones": {
+        "Colonia Obrera": {"linea_horario": "Linea3", "tiempo_base": 2},
+        "General I. Zaragoza": {"linea_horario": "Linea3", "tiempo_base": 2}
+      }
+    }
+    }
+}
