@@ -275,7 +275,7 @@
         "conexiones": {
             "Del Golfo": {"linea_horario": "Linea1", "tiempo_base": 2},
             "Parque Fundidora": {"linea_horario": "Linea1", "tiempo_base": 2},
-            "Metalurgicos": {"linea_horario": "Linea3", "tiempo_base": 2},
+            "Metalúrgicos": {"linea_horario": "Linea3", "tiempo_base": 2},
             "Colonia Obrera": {"linea_horario": "Linea3", "tiempo_base": 2}
 
         }
@@ -510,7 +510,7 @@
       }
     },
 
-    "Metalurgicos": {
+    "Metalúrgicos": {
       "lineas": ["L3"],
       "coordenadas": {"lat": 25.689960, "lon": -100.295980},
       "es_subterranea": false,
