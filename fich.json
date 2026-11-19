@@ -117,7 +117,7 @@
         "es_subterranea": false,
         "accesible": false,
         "conexiones": {
-            "San Bernabe": {"linea_horario": "Linea1", "tiempo_base": 2}
+            "San Bernabe": {"linea_horario": "Linea1", "tiempo_base": 3}
         }
     },
 
@@ -127,7 +127,7 @@
         "es_subterranea": false,
         "accesible": true,
         "conexiones": {
-            "Talleres": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Talleres": {"linea_horario": "Linea1", "tiempo_base": 3},
             "Unidad Modelo": {"linea_horario": "Linea1", "tiempo_base": 2}
         }
     },
