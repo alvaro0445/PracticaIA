@@ -139,7 +139,7 @@
         "accesible": false,
         "conexiones": {
             "San Bernabe": {"linea_horario": "Linea1", "tiempo_base": 2},
-            "Aztlan": {"linea_horario": "Linea1", "tiempo_base": 2}
+            "Aztlan": {"linea_horario": "Linea1", "tiempo_base": 3}
         }
     },
     
@@ -149,7 +149,7 @@
         "es_subterranea": false,
         "accesible": true,
         "conexiones": {
-            "Unidad Modelo": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Unidad Modelo": {"linea_horario": "Linea1", "tiempo_base": 3},
             "Penitenciaria": {"linea_horario": "Linea1", "tiempo_base": 2}
 
         }
@@ -210,7 +210,7 @@
         "accesible": true,
         "conexiones": {
             "Simon Bolivar": {"linea_horario": "Linea1", "tiempo_base": 2},
-            "Edison": {"linea_horario": "Linea1", "tiempo_base": 2}
+            "Edison": {"linea_horario": "Linea1", "tiempo_base": 3}
 
         }
     },
@@ -222,7 +222,7 @@
         "es_subterranea": false,
         "accesible": true,
         "conexiones": {
-            "Hospital": {"linea_horario": "Linea1", "tiempo_base": 2},
+            "Hospital": {"linea_horario": "Linea1", "tiempo_base": 3},
             "Central": {"linea_horario": "Linea1", "tiempo_base": 2}
 
         }
@@ -299,7 +299,7 @@
       "accesible": true,
       "conexiones": {
         "Parque Fundidora": {"linea_horario": "Linea1", "tiempo_base": 2},
-        "Eloy Cavazos": {"linea_horario": "Linea1", "tiempo_base": 2}
+        "Eloy Cavazos": {"linea_horario": "Linea1", "tiempo_base": 3}
       }
     },
 
@@ -309,7 +309,7 @@
       "es_subterranea": false,
       "accesible": true,
       "conexiones": {
-        "Y Griega": {"linea_horario": "Linea1", "tiempo_base": 2},
+        "Y Griega": {"linea_horario": "Linea1", "tiempo_base": 3},
         "Lerdo de Tejeda": {"linea_horario": "Linea1", "tiempo_base": 2}
       }
     },
@@ -364,7 +364,7 @@
       "accesible": false,
       "conexiones": {
         "Santiago Tapia": {"linea_horario": "Linea2", "tiempo_base": 2},
-        "Anahuac": {"linea_horario": "Linea2", "tiempo_base": 2}
+        "Anahuac": {"linea_horario": "Linea2", "tiempo_base": 3}
       }
     },
 
@@ -374,7 +374,7 @@
       "es_subterranea": false,
       "accesible": false,
       "conexiones": {
-        "San Nicolas": {"linea_horario": "Linea2", "tiempo_base": 2},
+        "San Nicolas": {"linea_horario": "Linea2", "tiempo_base": 3},
         "Universidad": {"linea_horario": "Linea2", "tiempo_base": 3}
       }
     },
@@ -463,7 +463,7 @@
       "accesible": false,
       "conexiones": {
         "Padre Mier": {"linea_horario": "Linea2", "tiempo_base": 1},
-        "Santa Lucia": {"linea_horario": "Linea3", "tiempo_base": 2}
+        "Santa Lucia": {"linea_horario": "Linea3", "tiempo_base": 3}
       }
     },
 
@@ -539,7 +539,7 @@
       "accesible": false,
       "conexiones": {
         "Colonia Obrera": {"linea_horario": "Linea3", "tiempo_base": 2},
-        "General I. Zaragoza": {"linea_horario": "Linea3", "tiempo_base": 2}
+        "General I. Zaragoza": {"linea_horario": "Linea3", "tiempo_base": 3}
       }
     }
     }
