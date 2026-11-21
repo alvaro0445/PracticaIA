@@ -5,6 +5,9 @@ import networkx as nx
 import json
 import matplotlib.pyplot as plt
 import math
+import tkinter as tk
+from tkinter import ttk, messagebox
+
 
 V_MAX = 70.0  # Velocidad máxima en km/h
 
@@ -17,7 +20,7 @@ with open('fich.json', 'r', encoding='utf-8') as archivo:
     datos = json.load(archivo)
 
 def distancia_linea_recta(lat1, lon1, lat2, lon2):
-    """ Usamos una aproxiamcion plana para calcular distancias cortas sobre la Tierra"""
+    """ Usamos una aproxiamcion plana para calcular distancias cortas """
     dy = (lat2 - lat1) * KM_POR_GRADO_LAT
     dx = (lon2 - lon1) * KM_POR_GRADO_LON
     return math.sqrt(dx**2 + dy**2)
@@ -52,18 +55,6 @@ for nombre, info in datos['estaciones'].items():
 print(f"Número de estaciones (nodos): {Graph.number_of_nodes()}")
 print(f"Número de conexiones (aristas): {Graph.number_of_edges()}")
 
-#Dibujamos el mapa
-posiciones = {}
-for nodo, datos in Graph.nodes(data=True):
-    posiciones[nodo] = (datos['lon'], datos['lat'])
-
-plt.figure(figsize=(12, 8))
-plt.title("Mapa del Metrorrey")
-
-nx.draw(Graph, posiciones, with_labels=True, node_size=100, node_color="skyblue", font_size=7, font_weight="bold", edge_color="gray")
-
-plt.show()
-
 
 def heuristica(origen, destino):
     """
@@ -77,3 +68,59 @@ def heuristica(origen, destino):
 
 
     return distancia_linea_recta(lat_origen, lon_origen, lat_destino, lon_destino)*60 / V_MAX
+
+
+def calcular_mejor_ruta(grafo, datos_json, nombre_origen, nombre_destino):
+    # buscamos en que linea esta el origen y el destino
+    linea_origen = datos_json['estaciones'][nombre_origen]['lineas'][0]
+    linea_destino = datos_json['estaciones'][nombre_destino]['lineas'][0]
+    
+    nodo_origen = (nombre_origen, linea_origen)
+    nodo_destino = (nombre_destino, linea_destino)
+
+    try:
+        #  usamos A* con la euriostica
+        ruta = nx.astar_path(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
+        coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
+        return ruta, coste
+
+        # por si despues ponemos lo de accesibilidad y alguna estacion no se puede llegar con lo de accesibilidad tiene que devolver 0
+    except nx.NetworkXNoPath:
+        return None, 0
+
+
+
+def dibujar_mapa_con_ruta(ruta, coste, origen, destino):
+
+    # posiciones X Y para cada nodo
+    posiciones = {}
+    for nodo, datos_nodo in Graph.nodes(data=True):
+        posiciones[nodo] = (datos_nodo['lon'], datos_nodo['lat'])
+        
+    # etiquetas sin linea para que no se sobreescriba la linea en los que tienen 2 lineas
+    etiquetas = {}
+    for nodo in Graph.nodes():
+        etiquetas[nodo] = nodo[0] # nodo[0] es el nombre solo
+
+    plt.figure(figsize=(12, 8))
+    plt.title(f"Ruta: {origen} -> {destino} ({coste} min)")
+    
+    # dibujamos el grafo en gris
+    nx.draw(Graph, posiciones, labels=etiquetas, with_labels=False, node_size=100, node_color="lightgray", font_size=7, edge_color="lightgray")
+
+    # creamos un subgrafo con los nodos de la ruta
+    subgrafo_ruta = Graph.subgraph(ruta)
+    
+    # dibujamos eel subgrafo en rojo y con mas grosor para resalltar la ruta
+    nx.draw(subgrafo_ruta, posiciones, labels=etiquetas, with_labels=False, node_size=150, node_color="red",    font_size=8, font_weight="bold", edge_color="red", width=2.5)
+
+    nx.draw_networkx_labels(Graph, posiciones, labels=etiquetas, font_size=7)
+
+    #la mostramos
+    plt.gca().set_aspect('equal', adjustable='datalim')
+    plt.show()
+
+
+# Prueba rápida para ver el dibujo
+ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Talleres", "Hospital Metropolitano")
+dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
