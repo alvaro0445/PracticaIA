@@ -247,7 +247,7 @@
         "coordenadas": {"lat": 25.686119, "lon": -100.319466},
         "es_subterranea": true,
         "accesible": true,
-        "transbordos": [{"desde": "L1", "a": "L2", "tiempo_transbordo": 3}],
+        "transbordos": [{"desde": "L1", "hasta": "L2", "tiempo_transbordo": 3}],
         "conexiones": {
             "Central": {"linea_horario": "L1", "tiempo_base": 2},
             "Del Golfo": {"linea_horario": "L1", "tiempo_base": 2},
@@ -273,7 +273,7 @@
         "coordenadas":{"lat": 25.683889, "lon": -100.296667},
         "es_subterranea": false,
         "accesible": false,
-        "transbordos": [{"desde": "L1", "a": "L3", "tiempo_transbordo": 3}],
+        "transbordos": [{"desde": "L1", "hasta": "L3", "tiempo_transbordo": 3}],
         "conexiones": {
             "Del Golfo": {"linea_horario": "L1", "tiempo_base": 2},
             "Parque Fundidora": {"linea_horario": "L1", "tiempo_base": 2},
@@ -463,7 +463,7 @@
       "coordenadas": {"lat": 25.667778, "lon": -100.310278},
       "es_subterranea": true,
       "accesible": false,
-      "transbordos": [{"desde": "L2", "a": "L3", "tiempo_transbordo": 3}],
+      "transbordos": [{"desde": "L2", "hasta": "L3", "tiempo_transbordo": 3}],
       "conexiones": {
         "Padre Mier": {"linea_horario": "L2", "tiempo_base": 1},
         "Santa Lucia": {"linea_horario": "L3", "tiempo_base": 3}

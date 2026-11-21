@@ -6,7 +6,7 @@ import json
 import matplotlib.pyplot as plt
 import math
 
-V_MAX = 80.0  # Velocidad máxima en km/h
+V_MAX = 70.0  # Velocidad máxima en km/h
 
 KM_POR_GRADO_LAT = 110.783 #km por grado de latitud en monterrey (dato de calculadora CSGNetwork)
 KM_POR_GRADO_LON = 100.355 #km por grado de longitud en monterrey (dato de calculadora CSGNetwork)
@@ -22,21 +22,31 @@ def distancia_linea_recta(lat1, lon1, lat2, lon2):
     dx = (lon2 - lon1) * KM_POR_GRADO_LON
     return math.sqrt(dx**2 + dy**2)
 
-#Crear el grafo
+#Crear el grafo. Tiene un nodo por (estacion,linea), asi al 
+#al hacer un transborod cuesta 3 minutos (peso de la arista)
 Graph = nx.Graph()
 
-#nodos
+#nodos, uno por cada estacion y linea
 for nombre, info in datos['estaciones'].items():
 
-    Graph.add_node(nombre, lat=info['coordenadas']['lat'], lon=info['coordenadas']['lon'])
-    
-    # aristas
-    for vecino, datos_conexion in info['conexiones'].items():
-        # el tiempo será nuestro peso
-        tiempo = datos_conexion['tiempo_base']
-        
-        # Metemos la arista con el peso
-        Graph.add_edge(nombre, vecino, weight=tiempo)
+    for linea in info['lineas']:
+        Graph.add_node((nombre,linea), lat=info['coordenadas']['lat'], lon=info['coordenadas']['lon'])
+
+#aristas de conexion entre mismas lineas
+for nombre, info in datos['estaciones'].items():
+    for vecino, conexion in info['conexiones'].items():
+       linea = conexion['linea_horario']
+       tiempo_base = conexion['tiempo_base']
+       Graph.add_edge((nombre,linea), (vecino,linea), weight=tiempo_base)
+
+#aristas de transbordo entre misma estacion, distinta linea
+for nombre, info in datos['estaciones'].items():
+    for transbordo in info.get('transbordos', []):
+        desde = transbordo['desde']
+        hasta = transbordo['hasta']
+        tiempo_transbordo = transbordo['tiempo_transbordo']
+        Graph.add_edge((nombre, desde), (nombre, hasta), weight=tiempo_transbordo)
+
 
 
 print(f"Número de estaciones (nodos): {Graph.number_of_nodes()}")
