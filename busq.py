@@ -5,7 +5,7 @@ import networkx as nx
 import json
 import matplotlib.pyplot as plt
 import math
-import tkinter as tk
+import tkinter as app
 from tkinter import ttk, messagebox
 
 
@@ -28,6 +28,7 @@ def distancia_linea_recta(lat1, lon1, lat2, lon2):
 #Crear el grafo. Tiene un nodo por (estacion,linea), asi al 
 #al hacer un transborod cuesta 3 minutos (peso de la arista)
 Graph = nx.Graph()
+
 
 #nodos, uno por cada estacion y linea
 for nombre, info in datos['estaciones'].items():
@@ -123,4 +124,19 @@ def dibujar_mapa_con_ruta(ruta, coste, origen, destino):
 
 # Prueba rápida para ver el dibujo
 ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Talleres", "Hospital Metropolitano")
-dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
+#dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
+
+def seleccionOrigen(evento):
+    print("Hola")   
+
+
+ventana = app.Tk()
+
+ventana.geometry("500x300")
+
+ventana.title("Aplicación Grupo 212 Metrorrey")
+#imagen= app.PhotoImage(file="MapaMetroMonterrey.png")
+textoOrigen = app.Entry(ventana)
+textoOrigen.bind("<Button>",seleccionOrigen)
+textoOrigen.pack()
+ventana.mainloop()
