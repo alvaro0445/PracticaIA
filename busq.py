@@ -73,17 +73,30 @@ def heuristica(origen, destino):
 
 def calcular_mejor_ruta(grafo, datos_json, nombre_origen, nombre_destino):
     # buscamos en que linea esta el origen y el destino
-    linea_origen = datos_json['estaciones'][nombre_origen]['lineas'][0]
-    linea_destino = datos_json['estaciones'][nombre_destino]['lineas'][0]
-    
-    nodo_origen = (nombre_origen, linea_origen)
-    nodo_destino = (nombre_destino, linea_destino)
+    linea_origen = datos_json['estaciones'][nombre_origen]['lineas']
+    linea_destino = datos_json['estaciones'][nombre_destino]['lineas']
+
+    mejor_ruta = None
+    mejor_coste = 100000000 # inf en py?
 
     try:
         #  usamos A* con la euriostica
-        ruta = nx.astar_path(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
-        coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
-        return ruta, coste
+        #Para cada origen se prueba con cada destino
+        for org in linea_origen:
+            for dest in linea_destino:
+                    nodo_origen = (nombre_origen, org)
+                    nodo_destino = (nombre_destino, dest)
+
+                    ruta = nx.astar_path(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
+                    coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
+
+                    if coste < mejor_coste:
+                        mejor_ruta = ruta
+                        mejor_coste = coste
+
+
+
+        return mejor_ruta, mejor_coste
 
         # por si despues ponemos lo de accesibilidad y alguna estacion no se puede llegar con lo de accesibilidad tiene que devolver 0
     except nx.NetworkXNoPath:
@@ -123,8 +136,8 @@ def dibujar_mapa_con_ruta(ruta, coste, origen, destino):
 
 
 # Prueba rápida para ver el dibujo
-ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Talleres", "Hospital Metropolitano")
-#dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
+ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Talleres", "General I. Zaragoza")
+dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "General I. Zaragoza")
 
 def seleccionOrigen(evento):
     print("Hola")   
