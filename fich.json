@@ -272,7 +272,7 @@
         "lineas": ["L1","L3"],
         "coordenadas":{"lat": 25.683889, "lon": -100.296667},
         "es_subterranea": false,
-        "accesible": false,
+        "accesible": true,
         "transbordos": [{"desde": "L1", "hasta": "L3", "tiempo_transbordo": 3}],
         "conexiones": {
             "Del Golfo": {"linea_horario": "L1", "tiempo_base": 2},
@@ -363,7 +363,7 @@
       "lineas": ["L2"],
       "coordenadas": {"lat": 25.753195, "lon": -100.300529},
       "es_subterranea": false,
-      "accesible": false,
+      "accesible": true,
       "conexiones": {
         "Santiago Tapia": {"linea_horario": "L2", "tiempo_base": 2},
         "Anahuac": {"linea_horario": "L2", "tiempo_base": 3}
@@ -374,7 +374,7 @@
       "lineas": ["L2"],
       "coordenadas": {"lat": 25.739888, "lon": -100.303966},
       "es_subterranea": false,
-      "accesible": false,
+      "accesible": true,
       "conexiones": {
         "San Nicolas": {"linea_horario": "L2", "tiempo_base": 3},
         "Universidad": {"linea_horario": "L2", "tiempo_base": 3}
@@ -396,7 +396,7 @@
       "lineas": ["L2"],
       "coordenadas": {"lat": 25.716645, "lon": -100.313655},
       "es_subterranea": false,
-      "accesible": false,
+      "accesible": true,
       "conexiones": {
         "Universidad": {"linea_horario": "L2", "tiempo_base": 2},
         "Regina": {"linea_horario": "L2", "tiempo_base": 2}
@@ -429,7 +429,7 @@
       "lineas": ["L2"],
       "coordenadas": {"lat": 25.676815, "lon": -100.319641},
       "es_subterranea": true,
-      "accesible": false,
+      "accesible": true,
       "conexiones": {
         "Cuauhtemoc": {"linea_horario": "L2", "tiempo_base": 2},
         "Fundadores": {"linea_horario": "L2", "tiempo_base": 1}
@@ -484,7 +484,7 @@
       "lineas": ["L3"],
       "coordenadas": {"lat": 25.708120, "lon": -100.281710},
       "es_subterranea": false,
-      "accesible": false,
+      "accesible": true,
       "conexiones": {
         "Hospital Metropolitano": {"linea_horario": "L3", "tiempo_base": 2},
         "Ruiz Cortines": {"linea_horario": "L3", "tiempo_base": 2}
@@ -528,7 +528,7 @@
       "lineas": ["L3"],
       "coordenadas": {"lat": 25.678272, "lon": -100.297250},
       "es_subterranea": false,
-      "accesible": false,
+      "accesible": true,
       "conexiones": {
         "Felix U. Gomez": {"linea_horario": "L3", "tiempo_base": 2},
         "Santa Lucia": {"linea_horario": "L3", "tiempo_base": 2}
@@ -539,7 +539,7 @@
       "lineas": ["L3"],
       "coordenadas": {"lat": 25.671400, "lon": -100.298550},
       "es_subterranea": false,
-      "accesible": false,
+      "accesible": true,
       "conexiones": {
         "Colonia Obrera": {"linea_horario": "L3", "tiempo_base": 2},
         "General I. Zaragoza": {"linea_horario": "L3", "tiempo_base": 3}
