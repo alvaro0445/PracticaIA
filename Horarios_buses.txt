@@ -5,7 +5,7 @@ Afectado por tráfico (sí/no): si
 
 
 Horarios 
-Lunes a Domingo: 05:30 AM a 12:00 AM (Medianoche)
+Lunes a Domingo: 05:30 AM a 00:00 (Medianoche)
 
 Frecuencia: En horas pico, las unidades pasan cada 8 a 10 minutos. En horas valle, la espera puede ser de hasta 15-20 minutos.
 
@@ -41,7 +41,7 @@ Nombre/ID: Ruta 13 San Miguel Centro
 Accesible (sí/no): si
 Afectado por tráfico (sí/no): si  
 
-Horarios: Todos los días de 5:30 - 24:00 (los horarios pueden variar en días festivos).
+Horarios: Todos los días de 5:30 - 00:00 (los horarios pueden variar en días festivos).
 Frecuencia: Cada 15 minutos.
 
 Conexiones
@@ -53,7 +53,7 @@ Tiempo transbordo hacia metro destino (derecha) (min): 1
 Tiempo transbordo desde metro origen (izquierda) (min): 1
 Tiempo transbordo hacia metro destino (derecha) (min): 1
 
-- [Simón Bolivar(bus)] -> [Hospital(bus)] : 4 min
+- [Simón Bolivar(bus)] <-> [Hospital(bus)] : 4 min
 Tiempo transbordo desde metro origen (izquierda) (min): 1
 Tiempo transbordo hacia metro destino (derecha) (min): 1
 
@@ -64,7 +64,7 @@ Nombre/ID: Ruta 214 Remanente Mirador de San Antonio
 Accesible (sí/no): si
 Afectado por tráfico (sí/no): si 
 
-Horarios: Todos los días de 6:20 - 24:00
+Horarios: Todos los días de 6:20 - 00:00
 Frecuencia: Cada 20 minutos.
 
 Conexiones
@@ -80,7 +80,7 @@ Tiempo transbordo hacia metro destino (derecha) (min): 1
 Tiempo transbordo desde metro origen (izquierda) (min): 5
 Tiempo transbordo hacia metro destino (derecha) (min): 2
 
-- [Lerdo de Tejada(bus)] <-> [Y Griega] : 3 min
+- [Lerdo de Tejada(bus)] <-> [Exposicion] : 3 min
 Tiempo transbordo desde metro origen (izquierda) (min): 2
 Tiempo transbordo hacia metro destino (derecha) (min): 1
 
@@ -145,7 +145,7 @@ Nombre/ID:Ruta 85 Directa Molinos - Villa Olimpica
 Accesible (sí/no): si
 Afectado por tráfico (sí/no): si
 
-Horarios: Todos los días de 6:00 - 24:00 (los horarios pueden variar en días festivos).
+Horarios: Todos los días de 6:00 - 00:00 (los horarios pueden variar en días festivos).
 Frecuencia: Cada 15 minutos.
 
 [Fundadoes(bus)] <-> [Alameda(bus)]: 2 min
@@ -184,7 +184,7 @@ Afectado por tráfico (sí/no): si
 Horarios: Todos los días de 6:00 - 23:00 (los horarios pueden variar en días festivos).
 Frecuencia: Cada 15 minutos.
 
-[Santa Lucia(bus)] -> [General I Zaragoza(bus)] : 4 min
+[Santa Lucia(bus)] <-> [General I Zaragoza(bus)] : 4 min
 Tiempo transbordo desde metro origen (izquierda) (min): 1
 Tiempo transbordo hacia metro destino (derecha) (min): 2
 
