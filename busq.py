@@ -27,29 +27,54 @@ def distancia_linea_recta(lat1, lon1, lat2, lon2):
 
 #Crear el grafo. Tiene un nodo por (estacion,linea), asi al 
 #al hacer un transborod cuesta 3 minutos (peso de la arista)
-Graph = nx.Graph()
+Graph = nx.DiGraph()
 
 
 #nodos, uno por cada estacion y linea
 for nombre, info in datos['estaciones'].items():
-
     for linea in info['lineas']:
         Graph.add_node((nombre,linea), lat=info['coordenadas']['lat'], lon=info['coordenadas']['lon'])
 
 #aristas de conexion entre mismas lineas
 for nombre, info in datos['estaciones'].items():
-    for vecino, conexion in info['conexiones'].items():
+    for conexion in info['conexiones']:
+       vecino = conexion['destino']
        linea = conexion['linea_horario']
        tiempo_base = conexion['tiempo_base']
        Graph.add_edge((nombre,linea), (vecino,linea), weight=tiempo_base)
 
-#aristas de transbordo entre misma estacion, distinta linea
+#aristas de transbordo entre misma estacion de metro, distinta linea
 for nombre, info in datos['estaciones'].items():
     for transbordo in info.get('transbordos', []):
         desde = transbordo['desde']
         hasta = transbordo['hasta']
         tiempo_transbordo = transbordo['tiempo_transbordo']
         Graph.add_edge((nombre, desde), (nombre, hasta), weight=tiempo_transbordo)
+
+
+#aristas de transbordo metro-bus, añadimos subida/bajada
+#si cambia de metro a bus, peso + subida, si cambia bus a metro (ya sea q sigue o termina) peso= + bajada
+#si sigue en la misma linea de bus no suma nada
+
+for nombre, info in datos['estaciones'].items():
+    for conexion in info['conexiones']:
+        if conexion['tipo'] != 'bus' :
+            continue
+
+        linea_bus = conexion['linea_horario']
+        vecino = conexion['destino']
+
+        subida = conexion['transbordo_subida']
+        for linea_metro in info['lineas']: 
+            if linea_metro.startswith('L'):
+                Graph.add_edge((nombre,linea_metro),(nombre,linea_bus),weight=subida)
+
+        bajada = conexion['transbordo_bajada']
+        info_vecino = datos['estaciones'][vecino]
+
+        for linea_metro in info_vecino['lineas']:
+            if linea_metro.startswith('L'):
+                Graph.add_edge((vecino,linea_bus),(nombre,linea_metro),weight=bajada)
 
 
 
@@ -73,34 +98,40 @@ def heuristica(origen, destino):
 
 def calcular_mejor_ruta(grafo, datos_json, nombre_origen, nombre_destino):
     # buscamos en que linea esta el origen y el destino
-    linea_origen = datos_json['estaciones'][nombre_origen]['lineas']
-    linea_destino = datos_json['estaciones'][nombre_destino]['lineas']
+    lineas_origen = []
+    lineas_destino = []
+    for l in datos_json['estaciones'][nombre_origen]['lineas']:
+        if l.startswith('L'):
+            lineas_origen.append(l)  
+    
+    for l in datos_json['estaciones'][nombre_destino]['lineas']:
+        if l.startswith('L'):
+            lineas_destino.append(l) 
 
     mejor_ruta = None
-    mejor_coste = 100000000 # inf en py?
+    mejor_coste = float('inf')
 
-    try:
-        #  usamos A* con la euriostica
-        #Para cada origen se prueba con cada destino
-        for org in linea_origen:
-            for dest in linea_destino:
-                    nodo_origen = (nombre_origen, org)
-                    nodo_destino = (nombre_destino, dest)
+    #comprobamos cada posible camino (bus o metro)
+    for origen in lineas_origen:
+        for destino in lineas_destino:
+            nodo_origen = (nombre_origen,origen)
+            nodo_destino= (nombre_destino,destino)
 
-                    ruta = nx.astar_path(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
-                    coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
+            try:
+        #  usamos A* con la heuristica
+                ruta = nx.astar_path(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
+                coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino, heuristic=heuristica, weight='weight')
+                if coste < mejor_coste:
+                    mejor_ruta=ruta
+                    mejor_coste=coste
 
-                    if coste < mejor_coste:
-                        mejor_ruta = ruta
-                        mejor_coste = coste
-
-
-
-        return mejor_ruta, mejor_coste
 
         # por si despues ponemos lo de accesibilidad y alguna estacion no se puede llegar con lo de accesibilidad tiene que devolver 0
-    except nx.NetworkXNoPath:
-        return None, 0
+            except nx.NetworkXNoPath:
+                continue
+    if mejor_ruta is None:
+        return None,0
+    return mejor_ruta, mejor_coste    
 
 
 
@@ -136,8 +167,8 @@ def dibujar_mapa_con_ruta(ruta, coste, origen, destino):
 
 
 # Prueba rápida para ver el dibujo
-ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Talleres", "General I. Zaragoza")
-dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "General I. Zaragoza")
+ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Talleres", "Hospital Metropolitano")
+#dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
 
 def seleccionOrigen(evento):
     print("Hola")   
