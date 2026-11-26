@@ -151,8 +151,8 @@ def construir_grafo_accesible(datos_json):
 GRAFO_NORMAL =  construir_grafo_normal(datos)
 GRAFO_ACC =  construir_grafo_accesible(datos)
 
-def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, accesible = True):
-    grafo = GRAFO_ACC if accesible else GRAFO_NORMAL
+def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesible = True, llueve = False):
+    grafo = GRAFO_ACC if solo_accesible else GRAFO_NORMAL
 
     def heuristica(origen, destino):
         lat_o = grafo.nodes[origen]['lat']
@@ -160,6 +160,24 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, accesible = T
         lat_d = grafo.nodes[destino]['lat']
         lon_d = grafo.nodes[destino]['lon']
         return distancia_linea_recta(lat_o, lon_o, lat_d, lon_d) * 60 / V_MAX
+
+    def peso_arista_lluvia (origen,destino, datos_arista ):
+        peso = datos_arista['weight']
+        if not llueve:
+            return peso
+
+        estacion_origen, linea_origen = origen
+        estacion_destino, linea_destino = destino
+
+        if estacion_origen != estacion_destino:
+            es_sub_origen = datos_json['estaciones'][estacion_origen]['es_subterranea']
+            es_sub_destino = datos_json['estaciones'][estacion_destino]['es_subterranea']
+
+            if linea_origen.startswith('B') or not es_sub_origen or not es_sub_destino:
+                peso *=2
+
+        return peso        
+
 
     # Probamos todas las combinaciones de líneas del origen y del destino.
     # Incluimos metro y bus, porque el grafo ahora tiene nodos de ambos.
@@ -180,9 +198,9 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, accesible = T
 
             try:
                 ruta = nx.astar_path(grafo, nodo_origen, nodo_destino,
-                                     heuristic=heuristica, weight='weight')
+                                     heuristic=heuristica, weight=peso_arista_lluvia)
                 coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino,
-                                             heuristic=heuristica, weight='weight')
+                                             heuristic=heuristica, weight=peso_arista_lluvia)
 
                 if org.startswith('B'):
                     coste += TIEMPO_TRANSBORDO
@@ -245,7 +263,7 @@ def imprimir_ruta(ruta, coste):
     print(f"\nRuta: {ruta_mostrar}")
     print(f"Coste: {coste} minutos")
 
-ruta_prueba, coste_prueba = calcular_mejor_ruta(datos, "Aztlan", "Alfonso Reyes", True)
+ruta_prueba, coste_prueba = calcular_mejor_ruta(datos, "Aztlan", "Alfonso Reyes", True, True)
 imprimir_ruta(ruta_prueba,coste_prueba)
 
 def seleccionOrigen(evento):
