@@ -90,7 +90,8 @@
         "conexiones": [
           {"destino": "Talleres", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
           {"destino": "Unidad Modelo", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Unidad Modelo", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Aztlan", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 5},
+          {"destino": "Unidad Modelo", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -102,8 +103,8 @@
         "conexiones": [
           {"destino": "San Bernabe", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Aztlan", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "San Bernabe", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1},
-          {"destino": "Aztlan", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 2, "transbordo_bajada": 2}
+          {"destino": "San Bernabe", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4},
+          {"destino": "Aztlan", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -115,8 +116,10 @@
         "conexiones": [
           {"destino": "Unidad Modelo", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
           {"destino": "Penitenciaria", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Unidad Modelo", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 2, "transbordo_bajada": 2},
-          {"destino": "Penitenciaria", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 2, "transbordo_bajada": 1}
+          {"destino": "San Bernabe", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 5},
+          {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 8},
+          {"destino": "Unidad Modelo", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4},
+          {"destino": "Penitenciaria", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -128,8 +131,8 @@
         "conexiones": [
           {"destino": "Aztlan", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Alfonso Reyes", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Aztlan", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 2},
-          {"destino": "Alfonso Reyes", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Aztlan", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4},
+          {"destino": "Alfonso Reyes", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -141,8 +144,8 @@
         "conexiones": [
           {"destino": "Penitenciaria", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Penitenciaria", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 2, "transbordo_subida": 1, "transbordo_bajada": 1},
-          {"destino": "Mitras", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Penitenciaria", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 2},
+          {"destino": "Mitras", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -154,8 +157,11 @@
         "conexiones": [
           {"destino": "Alfonso Reyes", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Simon Bolivar", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Alfonso Reyes", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1},
-          {"destino": "Simon Bolivar", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "San Bernabe", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 10},
+          {"destino": "Aztlan", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 8},
+          {"destino": "Hospital", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 6},
+          {"destino": "Alfonso Reyes", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4},
+          {"destino": "Simon Bolivar", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -167,8 +173,8 @@
         "conexiones": [
           {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Hospital", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Mitras", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 1, "transbordo_bajada": 1},
-          {"destino": "Hospital", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Mitras", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 3},
+          {"destino": "Hospital", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -180,7 +186,8 @@
         "conexiones": [
           {"destino": "Simon Bolivar", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Edison", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Simon Bolivar", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 6},
+          {"destino": "Simon Bolivar", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -212,15 +219,15 @@
         "es_subterranea": true,
         "es_accesible": true,
         "transbordos": [
-          {"desde": "L1", "hasta": "L2", "tiempo_transbordo": 3},
-          {"desde": "L2", "hasta": "L1", "tiempo_transbordo": 3}
+          {"desde": "L1", "hasta": "L2"},
+          {"desde": "L2", "hasta": "L1"}
         ],
         "conexiones": [
           {"destino": "Central", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Del Golfo", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "General Anaya", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Alameda", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "General Anaya", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "General Anaya", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -241,15 +248,15 @@
         "es_subterranea": false,
         "es_accesible": true,
         "transbordos": [
-          {"desde": "L1", "hasta": "L3", "tiempo_transbordo": 3},
-          {"desde": "L3", "hasta": "L1", "tiempo_transbordo": 3}
+          {"desde": "L1", "hasta": "L3"},
+          {"desde": "L3", "hasta": "L1"}
         ],
         "conexiones": [
           {"destino": "Del Golfo", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Parque Fundidora", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Metalúrgicos", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Colonia Obrera", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Parque Fundidora", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 10, "transbordo_subida": 1, "transbordo_bajada": 5}
+          {"destino": "Parque Fundidora", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 10}
         ]
       },
 
@@ -261,8 +268,8 @@
         "conexiones": [
           {"destino": "Felix U. Gomez", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Y Griega", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Felix U. Gomez", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 1, "transbordo_bajada": 1},
-          {"destino": "Y Griega", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 2, "transbordo_subida": 5, "transbordo_bajada": 2}
+          {"destino": "Felix U. Gomez", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 3},
+          {"destino": "Y Griega", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 2}
         ]
       },
 
@@ -274,7 +281,8 @@
         "conexiones": [
           {"destino": "Parque Fundidora", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Eloy Cavazos", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Parque Fundidora", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 2, "transbordo_subida": 2, "transbordo_bajada": 5}
+          {"destino": "Felix U. Gomez", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 4},
+          {"destino": "Parque Fundidora", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 2}
         ]
       },
 
@@ -285,11 +293,11 @@
         "es_accesible": true,
         "conexiones": [
           {"destino": "Y Griega", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Lerdo de Tejeda", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2}
+          {"destino": "Lerdo de Tejada", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2}
         ]
       },
 
-      "Lerdo de Tejeda": {
+      "Lerdo de Tejada": {
         "lineas": ["L1", "B3"],
         "coordenadas": {"lat": 25.679722, "lon": -100.252778},
         "es_subterranea": false,
@@ -297,7 +305,7 @@
         "conexiones": [
           {"destino": "Eloy Cavazos", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Exposicion", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Exposicion", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 2, "transbordo_bajada": 1}
+          {"destino": "Exposicion", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 3}
         ]
       },
 
@@ -307,8 +315,8 @@
         "es_subterranea": false,
         "es_accesible": false,
         "conexiones": [
-          {"destino": "Lerdo de Tejeda", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Lerdo de Tejeda", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 1, "transbordo_bajada": 2}
+          {"destino": "Lerdo de Tejada", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
+          {"destino": "Lerdo de Tejada", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 3}
         ]
       },
 
@@ -319,7 +327,7 @@
         "es_accesible": false,
         "conexiones": [
           {"destino": "Santiago Tapia", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Santiago Tapia", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Santiago Tapia", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5}
         ]
       },
 
@@ -331,8 +339,8 @@
         "conexiones": [
           {"destino": "Sendero", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "San Nicolas", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Sendero", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 6, "transbordo_bajada": 1},
-          {"destino": "San Nicolas", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 2, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Sendero", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 3},
+          {"destino": "San Nicolas", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 2}
         ]
       },
 
@@ -344,7 +352,7 @@
         "conexiones": [
           {"destino": "Santiago Tapia", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Anahuac", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Santiago Tapia", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 2, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Santiago Tapia", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 2}
         ]
       },
 
@@ -356,8 +364,8 @@
         "conexiones": [
           {"destino": "San Nicolas", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 3},
           {"destino": "Universidad", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Universidad", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 9, "transbordo_subida": 1, "transbordo_bajada": 1},
-          {"destino": "Hospital Metropolitano", "linea_horario": "B9", "tipo": "bus", "tiempo_base": 26, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Universidad", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 9},
+          {"destino": "Hospital Metropolitano", "linea_horario": "B9", "tipo": "bus", "tiempo_base": 26}
         ]
       },
 
@@ -369,7 +377,7 @@
         "conexiones": [
           {"destino": "Anahuac", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 3},
           {"destino": "Niños Heroes", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Anahuac", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 6, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Anahuac", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 6}
         ]
       },
 
@@ -392,7 +400,7 @@
         "conexiones": [
           {"destino": "Niños Heroes", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "General Anaya", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "General Anaya", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5, "transbordo_subida": 6, "transbordo_bajada": 1}
+          {"destino": "General Anaya", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5}
         ]
       },
 
@@ -404,8 +412,8 @@
         "conexiones": [
           {"destino": "Regina", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Cuauhtemoc", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Regina", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5, "transbordo_subida": 1, "transbordo_bajada": 6},
-          {"destino": "Cuauhtemoc", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 13, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Regina", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5},
+          {"destino": "Cuauhtemoc", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 13}
         ]
       },
 
@@ -417,8 +425,8 @@
         "conexiones": [
           {"destino": "Cuauhtemoc", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Fundadores", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
-          {"destino": "Fundadores", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2, "transbordo_subida": 1, "transbordo_bajada": 1},
-          {"destino": "Padre Mier", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 1, "transbordo_bajada": 6}
+          {"destino": "Fundadores", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2},
+          {"destino": "Padre Mier", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3}
         ]
       },
 
@@ -430,7 +438,7 @@
         "conexiones": [
           {"destino": "Alameda", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "Padre Mier", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
-          {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2, "transbordo_subida": 1, "transbordo_bajada": 1}
+          {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2}
         ]
       },
 
@@ -442,8 +450,8 @@
         "conexiones": [
           {"destino": "Fundadores", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "General I. Zaragoza", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
-          {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 6, "transbordo_bajada": 1},
-          {"destino": "General I. Zaragoza", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 6, "transbordo_subida": 1, "transbordo_bajada": 2}
+          {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3},
+          {"destino": "General I. Zaragoza", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 6}
         ]
       },
 
@@ -453,14 +461,14 @@
         "es_subterranea": true,
         "es_accesible": false,
         "transbordos": [
-          {"desde": "L2", "hasta": "L3", "tiempo_transbordo": 3},
-          {"desde": "L3", "hasta": "L2", "tiempo_transbordo": 3}
+          {"desde": "L2", "hasta": "L3"},
+          {"desde": "L3", "hasta": "L2"}
         ],
         "conexiones": [
           {"destino": "Padre Mier", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "Santa Lucia", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Padre Mier", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 3, "transbordo_subida": 2, "transbordo_bajada": 1},
-          {"destino": "Santa Lucia", "linea_horario": "B8", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 2, "transbordo_bajada": 1}
+          {"destino": "Padre Mier", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 3},
+          {"destino": "Santa Lucia", "linea_horario": "B8", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -537,7 +545,7 @@
         "conexiones": [
           {"destino": "Colonia Obrera", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 2},
           {"destino": "General I. Zaragoza", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "General I. Zaragoza", "linea_horario": "B8", "tipo": "bus", "tiempo_base": 4, "transbordo_subida": 1, "transbordo_bajada": 2}
+          {"destino": "General I. Zaragoza", "linea_horario": "B8", "tipo": "bus", "tiempo_base": 4}
         ]
       }
     }
