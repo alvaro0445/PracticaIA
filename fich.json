@@ -1,6 +1,6 @@
 {
     "nombres_lineas_bus": {
-      "B1": "Transmetro Mitras - Villas de San Francisco",
+      "B1": "Transmetro Mitras - Villas de San Francisco ",
       "B2": "Ruta 13 San Miguel Centro",
       "B3": "Ruta 214 Remanente Mirador de San Antonio",
       "B4": "Ruta 1 Directa Pilares - Central de Autobuses",
@@ -117,7 +117,7 @@
           {"destino": "Unidad Modelo", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
           {"destino": "Penitenciaria", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "San Bernabe", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 5},
-          {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 6},
+          {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 8},
           {"destino": "Unidad Modelo", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4},
           {"destino": "Penitenciaria", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4}
         ]
@@ -144,7 +144,7 @@
         "conexiones": [
           {"destino": "Penitenciaria", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Penitenciaria", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4},
+          {"destino": "Penitenciaria", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 2},
           {"destino": "Mitras", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4}
         ]
       },
@@ -157,8 +157,9 @@
         "conexiones": [
           {"destino": "Alfonso Reyes", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Simon Bolivar", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Aztlan", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 6},
-          {"destino": "Hospital", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 4},
+          {"destino": "San Bernabe", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 10},
+          {"destino": "Aztlan", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 8},
+          {"destino": "Hospital", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 6},
           {"destino": "Alfonso Reyes", "linea_horario": "B1", "tipo": "bus", "tiempo_base": 4},
           {"destino": "Simon Bolivar", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4}
         ]
@@ -172,7 +173,7 @@
         "conexiones": [
           {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Hospital", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Mitras", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4},
+          {"destino": "Mitras", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 3},
           {"destino": "Hospital", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4}
         ]
       },
@@ -185,7 +186,7 @@
         "conexiones": [
           {"destino": "Simon Bolivar", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Edison", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 4},
+          {"destino": "Mitras", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 6},
           {"destino": "Simon Bolivar", "linea_horario": "B2", "tipo": "bus", "tiempo_base": 4}
         ]
       },
@@ -226,8 +227,7 @@
           {"destino": "Del Golfo", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "General Anaya", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Alameda", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Regina", "linea_horario": "L2", "tipo": "metro_accesible", "tiempo_base": 4},
-          {"destino": "General Anaya", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 9}
+          {"destino": "General Anaya", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
@@ -254,10 +254,9 @@
         "conexiones": [
           {"destino": "Del Golfo", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Parque Fundidora", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Y Griega", "linea_horario": "L1", "tipo": "metro_accesible", "tiempo_base": 4},
           {"destino": "Metalúrgicos", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Colonia Obrera", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Parque Fundidora", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 7}
+          {"destino": "Parque Fundidora", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 10}
         ]
       },
 
@@ -269,7 +268,7 @@
         "conexiones": [
           {"destino": "Felix U. Gomez", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Y Griega", "linea_horario": "L1", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Felix U. Gomez", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 7},
+          {"destino": "Felix U. Gomez", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 3},
           {"destino": "Y Griega", "linea_horario": "B3", "tipo": "bus", "tiempo_base": 2}
         ]
       },
@@ -328,7 +327,7 @@
         "es_accesible": false,
         "conexiones": [
           {"destino": "Santiago Tapia", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Santiago Tapia", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 4}
+          {"destino": "Santiago Tapia", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5}
         ]
       },
 
@@ -340,7 +339,7 @@
         "conexiones": [
           {"destino": "Sendero", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "San Nicolas", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Sendero", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 4},
+          {"destino": "Sendero", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 3},
           {"destino": "San Nicolas", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 2}
         ]
       },
@@ -365,8 +364,7 @@
         "conexiones": [
           {"destino": "San Nicolas", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 3},
           {"destino": "Universidad", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Niños Heroes", "linea_horario": "L2", "tipo": "metro_accesible", "tiempo_base": 5},
-          {"destino": "Universidad", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 8},
+          {"destino": "Universidad", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 9},
           {"destino": "Hospital Metropolitano", "linea_horario": "B9", "tipo": "bus", "tiempo_base": 26}
         ]
       },
@@ -379,7 +377,7 @@
         "conexiones": [
           {"destino": "Anahuac", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 3},
           {"destino": "Niños Heroes", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Anahuac", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 8}
+          {"destino": "Anahuac", "linea_horario": "B5", "tipo": "bus", "tiempo_base": 6}
         ]
       },
 
@@ -390,8 +388,7 @@
         "es_accesible": true,
         "conexiones": [
           {"destino": "Universidad", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Regina", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Anahuac", "linea_horario": "L2", "tipo": "metro_accesible", "tiempo_base": 5}
+          {"destino": "Regina", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2}
         ]
       },
 
@@ -403,7 +400,6 @@
         "conexiones": [
           {"destino": "Niños Heroes", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "General Anaya", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Cuauhtemoc", "linea_horario": "L2", "tipo": "metro_accesible", "tiempo_base": 4},
           {"destino": "General Anaya", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5}
         ]
       },
@@ -417,7 +413,7 @@
           {"destino": "Regina", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Cuauhtemoc", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Regina", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 5},
-          {"destino": "Cuauhtemoc", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 9}
+          {"destino": "Cuauhtemoc", "linea_horario": "B4", "tipo": "bus", "tiempo_base": 13}
         ]
       },
 
@@ -455,7 +451,7 @@
           {"destino": "Fundadores", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "General I. Zaragoza", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3},
-          {"destino": "General I. Zaragoza", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 5}
+          {"destino": "General I. Zaragoza", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 6}
         ]
       },
 
@@ -471,19 +467,18 @@
         "conexiones": [
           {"destino": "Padre Mier", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "Santa Lucia", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 3},
-          {"destino": "Padre Mier", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 5},
+          {"destino": "Padre Mier", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 3},
           {"destino": "Santa Lucia", "linea_horario": "B8", "tipo": "bus", "tiempo_base": 4}
         ]
       },
 
       "Hospital Metropolitano": {
-        "lineas": ["L3", "B9"],
+        "lineas": ["L3","B9"],
         "coordenadas": {"lat": 25.713760, "lon": -100.273590},
         "es_subterranea": false,
         "es_accesible": true,
         "conexiones": [
-          {"destino": "Los Angeles", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 2},
-          {"destino": "Anahuac", "linea_horario": "B9", "tipo": "bus", "tiempo_base": 26}
+          {"destino": "Los Angeles", "linea_horario": "L3", "tipo": "metro", "tiempo_base": 2}
         ]
       },
 

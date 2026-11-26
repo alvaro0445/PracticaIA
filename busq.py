@@ -2,8 +2,8 @@ import networkx as nx
 import json
 import matplotlib.pyplot as plt
 import math
-import tkinter as tk
-from tkinter import ttk
+import tkinter as app
+from tkinter import ttk, messagebox
 
 V_MAX = 70.0  # Velocidad máxima en km/h
 KM_POR_GRADO_LAT = 110.783  # km por grado de latitud en Monterrey
@@ -21,164 +21,73 @@ def distancia_linea_recta(lat1, lon1, lat2, lon2):
     dx = (lon2 - lon1) * KM_POR_GRADO_LON
     return math.sqrt(dx**2 + dy**2)
 
-def construir_grafo_normal (datos_json):
-    Graph = nx.Graph()
 
-    #Nodos: uno por cada (estación, línea). Para la heuristica no hay diferencia entre metro y bus, mismas coordenadas
-    for nombre, info in datos_json['estaciones'].items():
-        for linea in info['lineas']:
-            Graph.add_node((nombre, linea),
-                        lat=info['coordenadas']['lat'],
-                        lon=info['coordenadas']['lon'])
+Graph = nx.Graph()
 
 
-    # Aristas de conexión (metro y bus)
-    for nombre, info in datos_json['estaciones'].items():
-        for conexion in info['conexiones']:
-            if conexion['tipo'] not in ('metro','bus'):
-                continue
-            vecino = conexion['destino']
-            linea = conexion['linea_horario']
-            tiempo_base = conexion['tiempo_base']
-            Graph.add_edge((nombre, linea), (vecino, linea), weight=tiempo_base)
+#Nodos: uno por cada (estación, línea).
+for nombre, info in datos['estaciones'].items():
+    for linea in info['lineas']:
+        Graph.add_node((nombre, linea),
+                       lat=info['coordenadas']['lat'],
+                       lon=info['coordenadas']['lon'])
 
 
-    # Aristas de transbordo metro-metro 
-    for nombre, info in datos_json['estaciones'].items():
-        for transbordo in info.get('transbordos', []):
-            Graph.add_edge((nombre, transbordo['desde']),
-                        (nombre, transbordo['hasta']),
-                        weight=TIEMPO_TRANSBORDO)
+# Aristas de conexión (metro y bus)
+
+for nombre, info in datos['estaciones'].items():
+    for conexion in info['conexiones']:
+        vecino = conexion['destino']
+        linea = conexion['linea_horario']
+        tiempo_base = conexion['tiempo_base']
+        Graph.add_edge((nombre, linea), (vecino, linea), weight=tiempo_base)
 
 
-    # Aristas de transbordo metro-bus
-    for nombre, info in datos_json['estaciones'].items():
-        for conexion in info['conexiones']:
-            if conexion['tipo'] != 'bus':
-                continue
-            linea_bus = conexion['linea_horario']
-            vecino = conexion['destino']
-
-            # Subida: metro de 'nombre' <-> bus en 'nombre'
-            for linea_metro in info['lineas']:
-                if linea_metro.startswith('L'):
-                    Graph.add_edge((nombre, linea_metro),
-                                (nombre, linea_bus),
-                                weight=TIEMPO_TRANSBORDO)
-
-            # Bajada: bus en 'vecino' <-> metro de 'vecino'
-            for linea_metro in datos['estaciones'][vecino]['lineas']:
-                if linea_metro.startswith('L'):
-                    Graph.add_edge((vecino, linea_bus),
-                                (vecino, linea_metro),
-                                weight=TIEMPO_TRANSBORDO)
-
-                #transbordo bus-bus
-    for nombre, info in datos_json['estaciones'].items():
-        for bus_1 in info['lineas']:
-            if bus_1.startswith('B'):
-                for bus_2 in info['lineas']:
-                    if bus_2.startswith('B') and bus_1 != bus_2:
-                        Graph.add_edge((nombre,bus_1), (nombre, bus_2),weight=TIEMPO_TRANSBORDO*2)
-        
-    return Graph              
+# Aristas de transbordo metro-metro 
+for nombre, info in datos['estaciones'].items():
+    for transbordo in info.get('transbordos', []):
+        Graph.add_edge((nombre, transbordo['desde']),
+                       (nombre, transbordo['hasta']),
+                       weight=TIEMPO_TRANSBORDO)
 
 
-
-def construir_grafo_accesible(datos_json):
-    Graph = nx.Graph()
-
-    #Nodos solo los accesibles
-    for nombre, info in datos_json['estaciones'].items():
-        es_accesible = info['es_accesible']
-        for linea in info['lineas']:
-                if linea.startswith('B') or es_accesible:
-                    Graph.add_node((nombre, linea),
-                            lat=info['coordenadas']['lat'],
-                            lon=info['coordenadas']['lon'])
-
-    #Aristas de conexion entre accesibles
-    for nombre, info in datos_json['estaciones'].items():
-            es_accesible = info['es_accesible']
-
-            for conexion in info['conexiones']:
-                    vecino = conexion['destino']
-                    linea = conexion['linea_horario']
-                    destino_accesible = datos_json['estaciones'][vecino]['es_accesible']
-                    tiempo_base = conexion['tiempo_base']
-                    tipo = conexion['tipo']
-
-                    if tipo == 'bus':
-                        Graph.add_edge((nombre,linea),(vecino,linea),weight=tiempo_base)
-                    elif tipo == 'metro_accesible':
-                        Graph.add_edge((nombre,linea),(vecino,linea),weight=tiempo_base)
-                    elif tipo == 'metro' and es_accesible and destino_accesible:
-                        Graph.add_edge((nombre,linea),(vecino,linea),weight=tiempo_base)
-
-    #Transbordos metro-metro
-    for nombre, info in datos_json['estaciones'].items():
-        if not info['es_accesible']:
+# Aristas de transbordo metro-bus
+for nombre, info in datos['estaciones'].items():
+    for conexion in info['conexiones']:
+        if conexion['tipo'] != 'bus':
             continue
-        for transbordo in info.get('transbordos', []):
-            Graph.add_edge((nombre, transbordo['desde']),
-                        (nombre, transbordo['hasta']),
-                        weight=TIEMPO_TRANSBORDO) 
+        linea_bus = conexion['linea_horario']
+        vecino = conexion['destino']
 
-    #transbordo metro-bus       
-    for nombre, info in datos_json['estaciones'].items():
-            if not info['es_accesible']:
-                continue
+        # Subida: metro de 'nombre' <-> bus en 'nombre'
+        for linea_metro in info['lineas']:
+            if linea_metro.startswith('L'):
+                Graph.add_edge((nombre, linea_metro),
+                               (nombre, linea_bus),
+                               weight=TIEMPO_TRANSBORDO)
 
-            for linea_metro in info['lineas']:
-                if linea_metro.startswith('L'):
-                    for linea_bus in info['lineas']:
-                        if linea_bus.startswith('B'):
-                            Graph.add_edge((nombre, linea_metro),
-                                            (nombre, linea_bus),
-                                            weight=TIEMPO_TRANSBORDO) 
-
-    #transbordo bus-bus
-    for nombre, info in datos_json['estaciones'].items():
-        for bus_1 in info['lineas']:
-            if bus_1.startswith('B'):
-                for bus_2 in info['lineas']:
-                    if bus_2.startswith('B') and bus_1 != bus_2:
-                        Graph.add_edge((nombre,bus_1), (nombre, bus_2),weight=TIEMPO_TRANSBORDO*2)
-
-    return Graph
+        # Bajada: bus en 'vecino' <-> metro de 'vecino'
+        for linea_metro in datos['estaciones'][vecino]['lineas']:
+            if linea_metro.startswith('L'):
+                Graph.add_edge((vecino, linea_bus),
+                               (vecino, linea_metro),
+                               weight=TIEMPO_TRANSBORDO)
 
 
-GRAFO_NORMAL =  construir_grafo_normal(datos)
-GRAFO_ACC =  construir_grafo_accesible(datos)
-
-def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesible = True, llueve = False):
-    grafo = GRAFO_ACC if solo_accesible else GRAFO_NORMAL
-
-    def heuristica(origen, destino):
-        lat_o = grafo.nodes[origen]['lat']
-        lon_o = grafo.nodes[origen]['lon']
-        lat_d = grafo.nodes[destino]['lat']
-        lon_d = grafo.nodes[destino]['lon']
-        return distancia_linea_recta(lat_o, lon_o, lat_d, lon_d) * 60 / V_MAX
-
-    def peso_arista_lluvia (origen,destino, datos_arista ):
-        peso = datos_arista['weight']
-        if not llueve:
-            return peso
-
-        estacion_origen, linea_origen = origen
-        estacion_destino, linea_destino = destino
-
-        if estacion_origen != estacion_destino:
-            es_sub_origen = datos_json['estaciones'][estacion_origen]['es_subterranea']
-            es_sub_destino = datos_json['estaciones'][estacion_destino]['es_subterranea']
-
-            if linea_origen.startswith('B') or not es_sub_origen or not es_sub_destino:
-                peso *=2
-
-        return peso        
+print(f"Número de nodos: {Graph.number_of_nodes()}")
+print(f"Número de aristas: {Graph.number_of_edges()}")
 
 
+def heuristica(origen, destino):
+    """h(n): tiempo mínimo teórico (distancia en línea recta / v_max)."""
+    lat_o = Graph.nodes[origen]['lat']
+    lon_o = Graph.nodes[origen]['lon']
+    lat_d = Graph.nodes[destino]['lat']
+    lon_d = Graph.nodes[destino]['lon']
+    return distancia_linea_recta(lat_o, lon_o, lat_d, lon_d) * 60 / V_MAX
+
+
+def calcular_mejor_ruta(grafo, datos_json, nombre_origen, nombre_destino, accesible):
     # Probamos todas las combinaciones de líneas del origen y del destino.
     # Incluimos metro y bus, porque el grafo ahora tiene nodos de ambos.
     lineas_origen = datos_json['estaciones'][nombre_origen]['lineas']
@@ -196,31 +105,36 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesibl
             if nodo_origen not in grafo or nodo_destino not in grafo:
                 continue
 
+            if accesible and (not datos_json['estaciones'][nombre_origen]['es_accesible'] or datos_json['estaciones'][nombre_destino]['es_accesible']):
+                continue
+
             try:
                 ruta = nx.astar_path(grafo, nodo_origen, nodo_destino,
-                                     heuristic=heuristica, weight=peso_arista_lluvia)
+                                     heuristic=heuristica, weight='weight')
                 coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino,
-                                             heuristic=heuristica, weight=peso_arista_lluvia)
+                                             heuristic=heuristica, weight='weight')
 
-                if org.startswith('B'):
+                if org.startswith('B') and (not accesible or not datos_json['estaciones'][nombre_origen]['es_accesible']):
                     coste += TIEMPO_TRANSBORDO
                 
-                if dest.startswith('B'): 
+                if dest.startswith('B') and (not accesible or not datos_json['estaciones'][nombre_destino]['es_accesible']):
                     coste += TIEMPO_TRANSBORDO
 
                 if coste < mejor_coste:
                     mejor_ruta = ruta
                     mejor_coste = coste
-
             except nx.NetworkXNoPath:
                 continue
+
+            
+
 
     if mejor_ruta is None:
         return None, 0
     return mejor_ruta, mejor_coste
 
 
-def dibujar_mapa_con_ruta(grafo,ruta, coste, origen, destino):
+def dibujar_mapa_con_ruta(ruta, coste, origen, destino):
     if not ruta:
         print("No hay ruta que dibujar.")
         return
@@ -232,39 +146,26 @@ def dibujar_mapa_con_ruta(grafo,ruta, coste, origen, destino):
     plt.title(f"Ruta: {origen} -> {destino} ({coste:.1f} min)")
 
     # Grafo completo en gris
-    nx.draw(grafo, posiciones, with_labels=False, node_size=80,
+    nx.draw(Graph, posiciones, with_labels=False, node_size=80,
             node_color="lightgray", edge_color="lightgray")
 
     # Ruta en rojo
-    subgrafo_ruta = grafo.subgraph(ruta)
+    subgrafo_ruta = Graph.subgraph(ruta)
     nx.draw(subgrafo_ruta, posiciones, with_labels=False, node_size=150,
             node_color="red", edge_color="red", width=2.5)
 
-    nx.draw_networkx_labels(grafo, posiciones, labels=etiquetas, font_size=7)
+    nx.draw_networkx_labels(Graph, posiciones, labels=etiquetas, font_size=7)
 
     plt.gca().set_aspect('equal', adjustable='datalim')
     plt.show()
 
 
-def imprimir_ruta(ruta, coste):
-    if not ruta:
-        print("No se encontró ninguna ruta.")
-        return
-    ruta_mostrar = list(ruta)
 
-    # Si empieza en bus, indicamos que sale desde la estación hacia la parada
-    if ruta_mostrar[0][1].startswith('B'):
-        ruta_mostrar.insert(0, (ruta_mostrar[0][0], 'Estación'))
+ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Aztlan", "Alfonso Reyes", False)
+print(f"\nRuta: {ruta_prueba}")
+print(f"Coste: {coste_prueba} minutos")
+# dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
 
-    # Si termina en bus, indicamos el paseo final hasta la estación de metro
-    if ruta_mostrar[-1][1].startswith('B'):
-        ruta_mostrar.append((ruta_mostrar[-1][0], 'Estación'))
-
-    print(f"\nRuta: {ruta_mostrar}")
-    print(f"Coste: {coste} minutos")
-
-ruta_prueba, coste_prueba = calcular_mejor_ruta(datos, "Aztlan", "Alfonso Reyes", True, True)
-imprimir_ruta(ruta_prueba,coste_prueba)
 
 def seleccionOrigen(evento):
     print("Hola")
@@ -277,9 +178,3 @@ textoOrigen = app.Entry(ventana)
 textoOrigen.bind("<Button>", seleccionOrigen)
 textoOrigen.pack()
 ventana.mainloop()
-
-ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Aztlan", "Alfonso Reyes", False)
-print(f"\nRuta: {ruta_prueba}")
-print(f"Coste: {coste_prueba} minutos")
-# dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
-
