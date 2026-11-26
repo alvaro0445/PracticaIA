@@ -1,7 +1,21 @@
 import tkinter as tk
 from tkinter import ttk
+import json
+from busq import Graph,calcular_mejor_ruta
+with open('fich.json', 'r', encoding='utf-8') as archivo:
+    datos = json.load(archivo)
 
 
+nombreOrigen=None
+nombreDestino=None
+cambioOrigen=False
+cambioDestino=False
+
+
+def calculo():
+   rutaprueba,coste=calcular_mejor_ruta(Graph,datos,nombreOrigen,nombreDestino)
+   print(rutaprueba)
+   print(coste)
 
 ventana =  tk.Tk()
 ventana.title("Aplicación Metro Monterrey")
@@ -9,7 +23,7 @@ ventana.geometry("1000x720")
 
 titulo = tk.Frame(ventana)
 titulo.pack(fill="x")
-tk.Label(titulo, text="Metro Monterrey",font=("Arial",20,"bold")).pack(pady=(10,0))
+tk.Label(titulo, text="Metro Monterrey",bg="#0a38ae",font=("Arial",20,"bold")).pack(pady=(10,0))
 
 subtit = tk.Frame(ventana)
 subtit.pack(fill="x")
@@ -36,15 +50,71 @@ llueve.pack(pady=(10,10))
 def confirmar():
    print("Origen: "+ textoOrigen.get() + "  Destino: "+ textoDestino.get() + "  Horario: "+ textoHora.get() + "  Esta lloviendo: " + str(lluvia.get()))
 
-btnConfirm=tk.Button(ventana,text="Buscar Ruta",font=("Arial",16,"bold"),bg="#3498db",activebackground="#2980b9",cursor="hand2",command=confirmar)
+btnConfirm=tk.Button(ventana,text="Buscar Ruta",font=("Arial",16,"bold"),bg="#3498db",activebackground="#2980b9",cursor="hand2",command=calculo)
 btnConfirm.pack(pady=(50,0))
 
+origenEscogido=tk.Text(textoOrigen,width=35,font=("Arial",10))
+DestinoEscogido=tk.Text(textoDestino,width=35,font=("Arial",10))
+
+
+cont=1
+listaOrigen=tk.Listbox(textoOrigen,font=("Arial,16"),cursor="hand2",selectmode="single")
+for i in datos['estaciones']:
+      listaOrigen.insert(cont,i)
+      cont+=1
+
+cont=1
+listaDestino=tk.Listbox(textoDestino,font=("Arial,16"),cursor="hand2",selectmode="single")
+for i in datos['estaciones']:
+      listaDestino.insert(cont,i)
+      cont+=1
+
+
+
+
+
+def encontrarNombreOrigen(event):
+   global nombreOrigen
+   global cambioOrigen
+   global listaOrigen
+   global origenEscogido
+   indice=listaOrigen.curselection()
+   nombreOrigen=listaOrigen.get(indice)
+   cambioOrigen=True
+   listaOrigen.pack_forget()
+   #origenEscogido.insert(nombreOrigen)
+   #origenEscogido.pack()
+
+def encontrarNombreDestino(event):
+   global nombreDestino
+   global cambioDestino
+   global listaDestino
+   indice=listaDestino.curselection()
+   nombreDestino=listaDestino.get(indice)
+   cambioDestino=True
+   listaDestino.destroy()
+
+   DestinoEscogido.pack()
+
+def listaseleccionOrigen(event):
+   global listaOrigen
+   listaOrigen.pack()
+
+
+def listaseleccionDestino(event):
+   global listaDestino
+   listaDestino.pack()
+
+
+
+listaOrigen.bind("<<ListboxSelect>>",encontrarNombreOrigen)
+listaDestino.bind("<<ListboxSelect>>",encontrarNombreDestino)
+textoOrigen.bind("<Button-1>",listaseleccionOrigen)
+textoDestino.bind("<Button-1>",listaseleccionDestino)
 imagen=tk.PhotoImage(file="MapaMetro.png")
 imagen= imagen.subsample(23,23)
 tk.Label(ventana,image=imagen).pack(pady=20)
-
-
-
-
+    
+    
 
 ventana.mainloop()

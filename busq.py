@@ -2,8 +2,8 @@ import networkx as nx
 import json
 import matplotlib.pyplot as plt
 import math
-import tkinter as app
-from tkinter import ttk, messagebox
+import tkinter as tk
+from tkinter import ttk
 
 V_MAX = 70.0  # Velocidad máxima en km/h
 KM_POR_GRADO_LAT = 110.783  # km por grado de latitud en Monterrey
@@ -165,16 +165,3 @@ ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Aztlan", "Alfonso
 print(f"\nRuta: {ruta_prueba}")
 print(f"Coste: {coste_prueba} minutos")
 # dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
-
-
-def seleccionOrigen(evento):
-    print("Hola")
-
-
-ventana = app.Tk()
-ventana.geometry("500x300")
-ventana.title("Aplicación Grupo 212 Metrorrey")
-textoOrigen = app.Entry(ventana)
-textoOrigen.bind("<Button>", seleccionOrigen)
-textoOrigen.pack()
-ventana.mainloop()
