@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 import json
-from busq import Graph,calcular_mejor_ruta
+from busq import calcular_mejor_ruta
 with open('fich.json', 'r', encoding='utf-8') as archivo:
     datos = json.load(archivo)
 
@@ -13,7 +13,7 @@ cambioDestino=False
 
 
 def calculo():
-   rutaprueba,coste=calcular_mejor_ruta(Graph,datos,nombreOrigen,nombreDestino)
+   rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino)
    print(rutaprueba)
    print(coste)
 
@@ -58,13 +58,20 @@ DestinoEscogido=tk.Text(textoDestino,width=35,font=("Arial",10))
 
 
 cont=1
-listaOrigen=tk.Listbox(textoOrigen,font=("Arial,16"),cursor="hand2",selectmode="single")
+marcoOrigen = ttk.Frame(ventana)
+scrollOrigen = ttk.Scrollbar(marcoOrigen,orient="vertical")
+listaOrigen=tk.Listbox(marcoOrigen,font=("Arial",16),cursor="hand2",selectmode="single",yscrollcommand=scrollOrigen.set)
 for i in datos['estaciones']:
       listaOrigen.insert(cont,i)
       cont+=1
 
+scrollOrigen.config(command=listaOrigen.yview)
+scrollOrigen.pack(side="right",fill="y")
+listaOrigen.pack(side="left",fill="both",expand=True)
+
+
 cont=1
-listaDestino=tk.Listbox(textoDestino,font=("Arial,16"),cursor="hand2",selectmode="single")
+listaDestino=tk.Listbox(textoDestino,font=("Arial",16),cursor="hand2",selectmode="single")
 for i in datos['estaciones']:
       listaDestino.insert(cont,i)
       cont+=1
@@ -81,7 +88,7 @@ def encontrarNombreOrigen(event):
    indice=listaOrigen.curselection()
    nombreOrigen=listaOrigen.get(indice)
    cambioOrigen=True
-   listaOrigen.pack_forget()
+   marcoOrigen.pack_forget()
    #origenEscogido.insert(nombreOrigen)
    #origenEscogido.pack()
 
@@ -97,8 +104,8 @@ def encontrarNombreDestino(event):
    DestinoEscogido.pack()
 
 def listaseleccionOrigen(event):
-   global listaOrigen
-   listaOrigen.pack()
+   marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
+   marcoOrigen.lift()
 
 
 def listaseleccionDestino(event):
