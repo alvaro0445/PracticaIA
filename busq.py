@@ -24,7 +24,6 @@ def distancia_linea_recta(lat1, lon1, lat2, lon2):
 def construir_grafo_normal (datos_json):
     Graph = nx.Graph()
 
-
     #Nodos: uno por cada (estación, línea). Para la heuristica no hay diferencia entre metro y bus, mismas coordenadas
     for nombre, info in datos_json['estaciones'].items():
         for linea in info['lineas']:
@@ -233,8 +232,6 @@ def imprimir_ruta(ruta, coste):
     if not ruta:
         print("No se encontró ninguna ruta.")
         return
-
-<<<<<<< HEAD
     ruta_mostrar = list(ruta)
 
     # Si empieza en bus, indicamos que sale desde la estación hacia la parada
@@ -262,9 +259,9 @@ textoOrigen = app.Entry(ventana)
 textoOrigen.bind("<Button>", seleccionOrigen)
 textoOrigen.pack()
 ventana.mainloop()
-=======
+
 ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Aztlan", "Alfonso Reyes", False)
 print(f"\nRuta: {ruta_prueba}")
 print(f"Coste: {coste_prueba} minutos")
 # dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
->>>>>>> 8a25ed502c507ed5a04de02e64f9484176b3527d
+
