@@ -465,7 +465,7 @@
       },
 
       "Hospital Metropolitano": {
-        "lineas": ["L3"],
+        "lineas": ["L3","B9"],
         "coordenadas": {"lat": 25.713760, "lon": -100.273590},
         "es_subterranea": false,
         "es_accesible": true,

@@ -74,7 +74,7 @@ for nombre, info in datos['estaciones'].items():
 
         for linea_metro in info_vecino['lineas']:
             if linea_metro.startswith('L'):
-                Graph.add_edge((vecino,linea_bus),(nombre,linea_metro),weight=bajada)
+                Graph.add_edge((vecino,linea_bus),(vecino,linea_metro),weight=bajada)
 
 
 
