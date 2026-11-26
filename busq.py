@@ -220,13 +220,33 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesibl
     return mejor_ruta, mejor_coste
 
 
+def expandir_ruta(ruta):
+    if not ruta:
+        return []
+
+    ruta_completa = [ruta[0]]
+    anterior = ruta[0]
+
+    for actual in ruta[1:]:
+        if anterior[1] == actual[1] and not GRAFO_NORMAL.has_edge(anterior,actual):
+            tramo_intermedio = nx.shortest_path(GRAFO_NORMAL,anterior,actual,weight='weight')
+
+            for parada in tramo_intermedio[1:]:
+                ruta_completa.append(parada)
+
+        else:
+            ruta_completa.append(actual)
+
+        anterior=actual    
+    return ruta_completa 
+
 def dibujar_mapa_con_ruta(grafo,ruta, coste, origen, destino):
     if not ruta:
         print("No hay ruta que dibujar.")
         return
 
-    posiciones = {nodo: (d['lon'], d['lat']) for nodo, d in Graph.nodes(data=True)}
-    etiquetas = {nodo: nodo[0] for nodo in Graph.nodes()}
+    posiciones = {nodo: (d['lon'], d['lat']) for nodo, d in grafo.nodes(data=True)}
+    etiquetas = {nodo: nodo[0] for nodo in grafo.nodes()}
 
     plt.figure(figsize=(12, 8))
     plt.title(f"Ruta: {origen} -> {destino} ({coste:.1f} min)")
@@ -246,11 +266,19 @@ def dibujar_mapa_con_ruta(grafo,ruta, coste, origen, destino):
     plt.show()
 
 
-def imprimir_ruta(ruta, coste):
+def imprimir_ruta(ruta, coste, solo_accesible= False):
     if not ruta:
         print("No se encontró ninguna ruta.")
         return
-    ruta_mostrar = list(ruta)
+    ruta_real = expandir_ruta(ruta)
+    ruta_mostrar = []
+    
+    for estacion, linea in ruta_real:
+        if solo_accesible and linea.startswith('L') and not datos['estaciones'][estacion]['es_accesible']:
+            ruta_mostrar.append((estacion, f"{linea}"))
+        else:
+            ruta_mostrar.append((estacion, linea))
+
 
     # Si empieza en bus, indicamos que sale desde la estación hacia la parada
     if ruta_mostrar[0][1].startswith('B'):
@@ -263,8 +291,8 @@ def imprimir_ruta(ruta, coste):
     print(f"\nRuta: {ruta_mostrar}")
     print(f"Coste: {coste} minutos")
 
-ruta_prueba, coste_prueba = calcular_mejor_ruta(datos, "Aztlan", "Alfonso Reyes", True, True)
-imprimir_ruta(ruta_prueba,coste_prueba)
+ruta_prueba, coste_prueba = calcular_mejor_ruta(datos, "Aztlan", "Simon Bolivar", True, True)
+imprimir_ruta(ruta_prueba,coste_prueba,True)
 
 def seleccionOrigen(evento):
     print("Hola")
