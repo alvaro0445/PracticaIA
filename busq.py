@@ -152,6 +152,10 @@ GRAFO_NORMAL =  construir_grafo_normal(datos)
 GRAFO_ACC =  construir_grafo_accesible(datos)
 
 def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesible = True, llueve = False):
+
+    if(nombre_origen == None or nombre_destino == None): return None, 0
+
+
     grafo = GRAFO_ACC if solo_accesible else GRAFO_NORMAL
 
     def heuristica(origen, destino):
@@ -290,24 +294,4 @@ def imprimir_ruta(ruta, coste, solo_accesible= False):
 
     print(f"\nRuta: {ruta_mostrar}")
     print(f"Coste: {coste} minutos")
-
-ruta_prueba, coste_prueba = calcular_mejor_ruta(datos, "Aztlan", "Simon Bolivar", True, True)
-imprimir_ruta(ruta_prueba,coste_prueba,True)
-
-def seleccionOrigen(evento):
-    print("Hola")
-
-
-ventana = app.Tk()
-ventana.geometry("500x300")
-ventana.title("Aplicación Grupo 212 Metrorrey")
-textoOrigen = app.Entry(ventana)
-textoOrigen.bind("<Button>", seleccionOrigen)
-textoOrigen.pack()
-ventana.mainloop()
-
-ruta_prueba, coste_prueba = calcular_mejor_ruta(Graph, datos, "Aztlan", "Alfonso Reyes", False)
-print(f"\nRuta: {ruta_prueba}")
-print(f"Coste: {coste_prueba} minutos")
-# dibujar_mapa_con_ruta(ruta_prueba, coste_prueba, "Talleres", "Hospital Metropolitano")
 

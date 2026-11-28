@@ -1,7 +1,8 @@
+import random
 import tkinter as tk
 from tkinter import ttk
 import json
-from busq import calcular_mejor_ruta,imprimir_ruta
+from busq import calcular_mejor_ruta,imprimir_ruta,GRAFO_ACC,GRAFO_NORMAL, expandir_ruta
 with open('fich.json', 'r', encoding='utf-8') as archivo:
     datos = json.load(archivo)
 
@@ -10,15 +11,90 @@ nombreOrigen=None
 nombreDestino=None
 cambioOrigen=False
 cambioDestino=False
+ventana =  tk.Tk()
 
+#Dibujar grafo
+ANCHO_MAPA, ALTO_MAPA, MARGEN = 750, 320, 30
+canvas = tk.Canvas(ventana, width=750, height=320, bg="#1e1e1e", highlightthickness=0)
+canvas.place(relx=0.5, rely=1.0, anchor="s", y=-15)
+lats = [info["coordenadas"]["lat"] for info in datos["estaciones"].values()]
+lons = [info["coordenadas"]["lon"] for info in datos["estaciones"].values()]
+min_lat, max_lat = min(lats), max(lats)
+min_lon, max_lon = min(lons), max(lons)
+
+
+#dejamos q se pueda llamar sin linea para usar como getter
+def coord_a_xy(estacion, linea=None):
+   c = datos["estaciones"][estacion]["coordenadas"]
+   x = MARGEN + (c["lon"] - min_lon) / (max_lon - min_lon) * (ANCHO_MAPA - 2 * MARGEN)
+   y = ALTO_MAPA - MARGEN - (c["lat"] - min_lat) / (max_lat - min_lat) * (ALTO_MAPA - 2 * MARGEN)
+
+   if(linea and linea.startswith('B')):
+      x = x+6
+      y = y+6
+
+   return x, y
+
+def dibujar_grafo(ruta=None):
+   canvas.delete("all")
+   grafo = GRAFO_ACC if minusvalia.get() else GRAFO_NORMAL
+   
+   #aristas
+   for (est1, linea1), (est2, linea2) in grafo.edges():
+       if est1 != est2:
+
+         x1, y1 = coord_a_xy(est1,linea1)
+         x2, y2 = coord_a_xy(est2,linea2)
+
+#pintamos cada linea de un color
+         if(linea1.startswith('B') and minusvalia.get()):
+            canvas.create_line(x1, y1, x2, y2, fill="#FF00DD", width=1.5)
+         if(linea1 == 'L1'):
+            canvas.create_line(x1, y1, x2, y2, fill="#0BF103", width=1.5)
+         if(linea1 == 'L2'):
+            canvas.create_line(x1, y1, x2, y2, fill="#F0F008", width=1.5)
+         if(linea1 == 'L3'):
+            canvas.create_line(x1, y1, x2, y2, fill="#1206F0", width=1.5)
+         
+   #Nodos y nombres del grafo
+   estaciones_dibujadas = set()
+   cont = 0 #contador para mover donde sale el nombre
+   for est, linea in grafo.nodes():
+      if est in estaciones_dibujadas:
+         continue
+      estaciones_dibujadas.add(est)
+      x, y = coord_a_xy(est,linea)
+
+      if(cont%2==0): y_aux = y + 6
+      else: y_aux = y - 6
+      canvas.create_text(x, y_aux , text=est, fill="#cccccc", font=("Arial", 7))
+      canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#999999", outline="")
+      cont = cont+1
+   #Ruta calculada
+   if ruta:
+      ruta_completa = expandir_ruta(ruta)
+      for i in range(len(ruta_completa) - 1):
+        est1, _ = ruta_completa[i]
+        est2, _ = ruta_completa[i + 1]
+        x1, y1 = coord_a_xy(est1)
+        x2, y2 = coord_a_xy(est2)
+        canvas.create_line(x1, y1, x2, y2, fill="#ff3b30", width=3)
+      for est, _ in ruta_completa:
+        x, y = coord_a_xy(est)
+        canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="#ff3b30", outline="white")
 
 def calculo():
    rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino,minusvalia.get(),lluvia.get())
    imprimir_ruta(rutaprueba,coste,minusvalia)
+   dibujar_grafo(rutaprueba)
 
-ventana =  tk.Tk()
+
+
+
+#Diseño ventana
+
 ventana.title("Aplicación Metro Monterrey")
-ventana.geometry("1920x1080")
+ventana.geometry("1000x750")  #"1920x1080" valor original
 ventana.configure(bg="#1e1e1e")
 
 titulo = tk.Frame(ventana)
@@ -52,7 +128,7 @@ estiloCheck = ttk.Style()
 estiloCheck.configure("A.TCheckbutton",font=("Arial",14),background="#1e1e1e",foreground="#ffffff")
 
 minusvalia = tk.BooleanVar()
-acces = ttk.Checkbutton(opciones,text="Minusvalía",variable=minusvalia,style="A.TCheckbutton")
+acces = ttk.Checkbutton(opciones,text="Minusvalía",variable=minusvalia,style="A.TCheckbutton", command=dibujar_grafo)
 acces.grid(row=1,column=1,padx=10,pady=(0,5))
 
 
@@ -65,8 +141,6 @@ def confirmar():
 
 btnConfirm=tk.Button(ventana,text="Buscar Ruta",font=("Arial",16,"bold"),bg="#3498db",activebackground="#2980b9",cursor="hand2",command=calculo)
 btnConfirm.pack(pady=(30,0))
-
-
 
 
 cont=1
@@ -92,9 +166,6 @@ for i in datos['estaciones']:
 scrollDestino.config(command=listaDestino.yview)
 scrollDestino.pack(side="right",fill="y")
 listaDestino.pack(side="left",fill="both",expand=True)
-
-
-
 
 
 def encontrarNombreOrigen(event):
@@ -131,19 +202,10 @@ def listaseleccionDestino(event):
    marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
    marcoDestino.lift
 
-
-
 listaOrigen.bind("<<ListboxSelect>>",encontrarNombreOrigen)
 listaDestino.bind("<<ListboxSelect>>",encontrarNombreDestino)
 textoOrigen.bind("<Button-1>",listaseleccionOrigen)
 textoDestino.bind("<Button-1>",listaseleccionDestino)
-imagen=tk.PhotoImage(file="MapaMetro.png")
-imagen= imagen.subsample(23,23)
-mapa = tk.Label(ventana,image=imagen)
-mapa.place(relx=0.5,rely=1.0,anchor="s", y=-20)
-mapa.lower()
-
-    
-    
-
+ 
+dibujar_grafo()
 ventana.mainloop()
