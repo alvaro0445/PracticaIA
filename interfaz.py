@@ -16,6 +16,10 @@ cambioOrigen=False
 cambioDestino=False
 cambioHora=False
 cambioMinuto=False
+cambioBotonOrigen=False
+cambioBotonDestino=False
+cambioBotonHora=False
+cambioBotonMinuto=False
 horaActual=-1
 minutoActual=-1
 
@@ -200,20 +204,45 @@ tk.Label(busq,text="Origen",font=("Arial",18),fg="#ffffff",bg="#1e1e1e").grid(ro
 
 
 def listaseleccionOrigen():
-   marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
-   marcoOrigen.lift()
+   global cambioBotonOrigen
+   if cambioBotonOrigen==True:
+      marcoOrigen.place_forget()
+      cambioBotonOrigen=False
+   else:
+      marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
+      marcoOrigen.lift()
+      cambioBotonOrigen=True
 
 def listaseleccionDestino():
-   marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
-   marcoDestino.lift()
+   global cambioBotonDestino
+   if cambioBotonDestino==True:
+      marcoDestino.place_forget()
+      cambioBotonDestino=False
+   else:
+      marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
+      marcoDestino.lift()
+      cambioBotonDestino=True
+
 
 def listaseleccionHora():
-   marcoHora.place(in_=textoHora,relx=0,rely=1,relwidth=1)
-   marcoHora.lift()
+   global cambioBotonHora
+   if cambioBotonHora==True:
+      marcoHora.place_forget()
+      cambioBotonHora=False
+   else:
+      marcoHora.place(in_=textoHora,relx=0,rely=1,relwidth=1)
+      marcoHora.lift()
+      cambioBotonHora=True
 
 def listaseleccionMinuto():
-   marcoMinuto.place(in_=textoMinuto,relx=0,rely=1,relwidth=1)
-   marcoMinuto.lift()
+   global cambioBotonMinuto
+   if cambioBotonMinuto==True:
+      marcoMinuto.place_forget()
+      cambioBotonMinuto=False
+   else:
+      cambioBotonMinuto=True
+      marcoMinuto.place(in_=textoMinuto,relx=0,rely=1,relwidth=1)
+      marcoMinuto.lift()
 
 textoOrigen = customtkinter.CTkButton(busq, width=295,text="Selecciona Origen",font=("Arial",18),fg_color="#0a38ae",command=listaseleccionOrigen)
 textoOrigen.grid(row=1,column=0,padx=10,pady=(0,5))
@@ -328,11 +357,13 @@ def encontrarNombreOrigen(event):
    global cambioOrigen
    global listaOrigen
    global origenEscogido
+   global cambioBotonOrigen
    indice=listaOrigen.curselection()
    nombreOrigen=listaOrigen.get(indice)
    cambioOrigen=True
    marcoOrigen.place_forget()
    textoOrigen.configure(text=nombreOrigen)
+   cambioBotonOrigen=False
    #textoOrigen.delete(0,"end")
 
    #textoOrigen.insert(0,nombreOrigen)
@@ -343,6 +374,7 @@ def encontrarNombreDestino(event):
    global nombreDestino
    global cambioDestino
    global listaDestino
+   global cambioBotonDestino
    indice=listaDestino.curselection()
    nombreDestino=listaDestino.get(indice)
    cambioDestino=True
@@ -350,16 +382,19 @@ def encontrarNombreDestino(event):
    #textoDestino.delete(0,"end")
    #textoDestino.insert(0,nombreDestino)
    textoDestino.configure(text=nombreDestino)
+   cambioBotonDestino=False
 
 def encontrarHora(event):
    global horaActual
    global textoHora
    global cambioHora
+   global cambioBotonHora
    indice=listaHora.curselection()
    horaActual = listaHora.get(indice)
    cambioHora=True
    marcoHora.place_forget()
    textoHora.configure(text=horaActual)
+   cambioBotonHora=False
 
 def encontrarMinuto(event):
    global minutoActual
@@ -370,6 +405,7 @@ def encontrarMinuto(event):
    cambioMinuto=True
    marcoMinuto.place_forget()
    textoMinuto.configure(text=minutoActual)
+   cambioBotonMinuto=False
 #def listaseleccionOrigen(event):
 #   marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
 #   marcoOrigen.lift()
