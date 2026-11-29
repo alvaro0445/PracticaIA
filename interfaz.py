@@ -1,6 +1,7 @@
 import random
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk,messagebox
+import customtkinter
 import json
 from busq import calcular_mejor_ruta,imprimir_ruta,GRAFO_ACC,GRAFO_NORMAL, expandir_ruta
 with open('fich.json', 'r', encoding='utf-8') as archivo:
@@ -9,8 +10,18 @@ with open('fich.json', 'r', encoding='utf-8') as archivo:
 
 nombreOrigen=None
 nombreDestino=None
+nombreOrigenAnterior=None
+nombreDestinoAnterior=None
 cambioOrigen=False
 cambioDestino=False
+cambioHora=False
+cambioMinuto=False
+horaActual=-1
+minutoActual=-1
+
+
+
+
 ventana =  tk.Tk()
 
 #Dibujar grafo
@@ -30,31 +41,46 @@ def coord_a_xy(estacion, linea=None):
    y = ALTO_MAPA - MARGEN - (c["lat"] - min_lat) / (max_lat - min_lat) * (ALTO_MAPA - 2 * MARGEN)
 
    if(linea and linea.startswith('B')):
-      x = x+6
-      y = y+6
+      x = x+9
+      y = y+9
 
    return x, y
 
 def dibujar_grafo(ruta=None):
    canvas.delete("all")
-   grafo = GRAFO_ACC if minusvalia.get() else GRAFO_NORMAL
+   grafo = GRAFO_ACC if accesible.get() else GRAFO_NORMAL
    
    #aristas
-   for (est1, linea1), (est2, linea2) in grafo.edges():
+   for (est1, linea1), (est2, linea2) in GRAFO_NORMAL.edges():
        if est1 != est2:
 
          x1, y1 = coord_a_xy(est1,linea1)
          x2, y2 = coord_a_xy(est2,linea2)
 
 #pintamos cada linea de un color
-         if(linea1.startswith('B') and minusvalia.get()):
-            canvas.create_line(x1, y1, x2, y2, fill="#FF00DD", width=1.5)
+         #if(linea1.startswith('B') and minusvalia.get()):
+            #canvas.create_line(x1, y1, x2, y2, fill="#FF00DD", width=1.5)
          if(linea1 == 'L1'):
             canvas.create_line(x1, y1, x2, y2, fill="#0BF103", width=1.5)
          if(linea1 == 'L2'):
             canvas.create_line(x1, y1, x2, y2, fill="#F0F008", width=1.5)
          if(linea1 == 'L3'):
             canvas.create_line(x1, y1, x2, y2, fill="#1206F0", width=1.5)
+   if accesible.get():
+         for (est1, linea1), (est2, linea2) in GRAFO_ACC.edges():
+               if est1 != est2 and linea1.startswith('B'):
+            
+                  x1, y1 = coord_a_xy(est1,linea1)
+                  x2, y2 = coord_a_xy(est2,linea2)
+                  canvas.create_line(x1, y1, x2, y2, fill="#FF00DD", width=1.5)
+
+         for est, linea in grafo.nodes():
+            if linea.startswith('B'):
+               x,y = coord_a_xy(est,linea)
+               canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#999999", outline="")
+               
+               
+
          
    #Nodos y nombres del grafo
    estaciones_dibujadas = set()
@@ -65,30 +91,90 @@ def dibujar_grafo(ruta=None):
       estaciones_dibujadas.add(est)
       x, y = coord_a_xy(est,linea)
 
-      if(cont%2==0): y_aux = y + 6
-      else: y_aux = y - 6
-      canvas.create_text(x, y_aux , text=est, fill="#cccccc", font=("Arial", 7))
+      if(cont%2==0): y_aux = y + 5
+      else: y_aux = y - 5
+      canvas.create_text(x, y_aux , text=est, fill="#cccccc", font=("Arial", 7,"bold")) 
       canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#999999", outline="")
       cont = cont+1
    #Ruta calculada
    if ruta:
       ruta_completa = expandir_ruta(ruta)
       for i in range(len(ruta_completa) - 1):
-        est1, _ = ruta_completa[i]
-        est2, _ = ruta_completa[i + 1]
-        x1, y1 = coord_a_xy(est1)
-        x2, y2 = coord_a_xy(est2)
+        est1, linea1 = ruta_completa[i]
+        est2, linea2 = ruta_completa[i + 1]
+        x1, y1 = coord_a_xy(est1,linea1)
+        x2, y2 = coord_a_xy(est2,linea2)
         canvas.create_line(x1, y1, x2, y2, fill="#ff3b30", width=3)
-      for est, _ in ruta_completa:
-        x, y = coord_a_xy(est)
+      for est, linea in ruta_completa:
+        x, y = coord_a_xy(est,linea)
         canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="#ff3b30", outline="white")
 
+def llegada(coste):
+   global minutoActual
+   global horaActual
+   minutoActual= int(minutoActual)
+   horaActual= int(horaActual)
+
+   carreoHora=0
+   minutoActual=minutoActual+coste
+   while minutoActual>60:
+      minutoActual=minutoActual-60
+      carreoHora+=1
+   
+   horaActual+=carreoHora
+   return horaActual,minutoActual
+
 def calculo():
-   rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino,minusvalia.get(),lluvia.get())
-   imprimir_ruta(rutaprueba,coste,minusvalia)
-   dibujar_grafo(rutaprueba)
+   global cambioOrigen
+   global cambioDestino
+   global cambioHora
+   global cambioMinuto
+   global nombreOrigen
+   global nombreDestino
+   global horaActual
+   global minutoActual
+   if cambioOrigen==False and cambioDestino==False:
+      messagebox.showerror("Error en Paradas","No se ha introducido ningún origen ni destino")
+   elif cambioOrigen==False:
+      messagebox.showerror("Error en Origen","No se ha introducido ningún origen")
+   elif cambioDestino==False:
+      messagebox.showerror("Error en Destino","No se ha introducido ningún destino")
+   elif cambioHora==False and cambioMinuto==False:
+      messagebox.showerror("Error de la hora de salida","No se ha introducido ni la hora ni el minuto de salida")
+   elif cambioHora==False:
+      messagebox.showerror("Error en la hora","No se ha introducido la hora de salida")
+   elif cambioMinuto==False:
+      messagebox.showerror("Error en el minuto","No se ha introducido el minuto de salida")
+   else:
+      rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino,accesible.get(),lluvia.get())
+      imprimir_ruta(rutaprueba,coste,accesible)
+      dibujar_grafo(rutaprueba)
+      horaLlegada,minutoLlegada=llegada(coste)
+      if horaLlegada < 10 and minutoLlegada < 10:
+         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a 0{horaLlegada}:0{minutoLlegada}")
+      elif horaLlegada < 10:
+         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a 0{horaLlegada}:{minutoLlegada}")
+      elif minutoLlegada < 10:
+         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:0{minutoLlegada}")
+      else:
+         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
+      
+      
+      nombreOrigen="Selecciona Origen"
+      textoOrigen.configure(text=nombreOrigen)
+      cambioOrigen=False
+      nombreDestino="Selecciona Destino"
+      textoDestino.configure(text=nombreDestino)
+      cambioDestino=False
+      horaActual="Hora"
+      textoHora.configure(text=horaActual)
+      cambioHora=False
+      minutoActual="Minuto"
+      textoMinuto.configure(text=minutoActual)
+      cambioMinuto=False
 
-
+def mapa_amplio():
+   canvas.create_window()
 
 
 #Diseño ventana
@@ -111,37 +197,75 @@ busq = tk.Frame(ventana)
 busq.configure(bg="#1e1e1e")
 busq.pack(pady=(40,0))
 tk.Label(busq,text="Origen",font=("Arial",18),fg="#ffffff",bg="#1e1e1e").grid(row=0,column=0,sticky="w",padx=10)
-textoOrigen = ttk.Entry(busq, width=35,font=("Arial",15))
+
+
+def listaseleccionOrigen():
+   marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
+   marcoOrigen.lift()
+
+def listaseleccionDestino():
+   marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
+   marcoDestino.lift()
+
+def listaseleccionHora():
+   marcoHora.place(in_=textoHora,relx=0,rely=1,relwidth=1)
+   marcoHora.lift()
+
+def listaseleccionMinuto():
+   marcoMinuto.place(in_=textoMinuto,relx=0,rely=1,relwidth=1)
+   marcoMinuto.lift()
+
+textoOrigen = customtkinter.CTkButton(busq, width=295,text="Selecciona Origen",font=("Arial",18),fg_color="#0a38ae",command=listaseleccionOrigen)
 textoOrigen.grid(row=1,column=0,padx=10,pady=(0,5))
+textoOrigen.grid_propagate(False)
 tk.Label(busq,text="Destino",font=("Arial",18),fg="#ffffff",bg="#1e1e1e").grid(row=0,column=1,sticky="w",padx=10)
-textoDestino = ttk.Entry(busq,width=35,font=("Arial",15))
+textoDestino = customtkinter.CTkButton(busq,width=295,text="Selecciona Destino",font=("Arial",18),fg_color="#AB0808",command=listaseleccionDestino)
 textoDestino.grid(row=1,column=1,padx=10,pady=(0,5))
+textoDestino.grid_propagate(False)
 
 opciones = tk.Frame(ventana)
 opciones.configure(bg="#1e1e1e")
 opciones.pack(pady=(20,0))
 tk.Label(opciones,text="Hora de salida",font=("Arial",16),bg="#1e1e1e",fg="#ffffff").grid(row=0,sticky="w",padx=10)
-textoHora=ttk.Entry(opciones,width="25",font=("Arial",10,"bold"))
+#textoHora=ttk.Entry(opciones,width="25",font=("Arial",10,"bold"))
+#textoHora.grid(row=1,column=0,padx=10,pady=(0,5))
+
+
+
+textoHora=customtkinter.CTkButton(opciones,text="Hora", font=("Arial",16,"bold"),fg_color="#0a38ae",command=listaseleccionHora)
 textoHora.grid(row=1,column=0,padx=10,pady=(0,5))
+textoHora.grid_propagate(False)
+
+tk.Label(opciones,text=":",font=("Arial",16),bg="#1e1e1e",fg="#ffffff").grid(row=1,column=1,sticky="w",padx=1)
+
+textoMinuto=customtkinter.CTkButton(opciones,text="Minuto", font=("Arial",16,"bold"),fg_color="#AB0808",command=listaseleccionMinuto)
+textoMinuto.grid(row=1,column=2,padx=10,pady=(0,5))
+textoMinuto.grid_propagate(False)
 
 estiloCheck = ttk.Style()
 estiloCheck.configure("A.TCheckbutton",font=("Arial",14),background="#1e1e1e",foreground="#ffffff")
 
-minusvalia = tk.BooleanVar()
-acces = ttk.Checkbutton(opciones,text="Minusvalía",variable=minusvalia,style="A.TCheckbutton", command=dibujar_grafo)
-acces.grid(row=1,column=1,padx=10,pady=(0,5))
+accesible = tk.BooleanVar()
+acces = ttk.Checkbutton(opciones,text="Accesibilidad",variable=accesible,style="A.TCheckbutton", command=dibujar_grafo)
+acces.grid(row=1,column=3,padx=10,pady=(0,5))
 
 
 lluvia=tk.BooleanVar()
 llueve = ttk.Checkbutton(opciones,text="Está lloviendo",variable=lluvia,style="A.TCheckbutton")
-llueve.grid(row=1,column=2,padx=10,pady=(0,5))
+llueve.grid(row=1,column=4,padx=10,pady=(0,5))
 
 def confirmar():
    print("Origen: "+ textoOrigen.get() + "  Destino: "+ textoDestino.get() + "  Horario: "+ textoHora.get() + "  Esta lloviendo: " + str(lluvia.get()))
 
-btnConfirm=tk.Button(ventana,text="Buscar Ruta",font=("Arial",16,"bold"),bg="#3498db",activebackground="#2980b9",cursor="hand2",command=calculo)
-btnConfirm.pack(pady=(30,0))
+zonabotones= tk.Frame(ventana)
+zonabotones.configure(bg="#1e1e1e")
+zonabotones.pack(pady=(30,0))
 
+btnConfirm=customtkinter.CTkButton(zonabotones,text="Buscar Ruta",font=("Arial",16,"bold"),fg_color="#0a38ae",command=calculo)
+btnConfirm.grid(row=1,column=1,padx=10,pady=(0,5))
+
+botonAmpliaMapa=customtkinter.CTkButton(zonabotones,text="Ampliar mapa",font=("Arial",16,"bold"),fg_color="#AB0808",command=mapa_amplio)
+botonAmpliaMapa.grid(row=1,column=2,padx=10,pady=(0,5))
 
 cont=1
 marcoOrigen = ttk.Frame(ventana)
@@ -167,6 +291,37 @@ scrollDestino.config(command=listaDestino.yview)
 scrollDestino.pack(side="right",fill="y")
 listaDestino.pack(side="left",fill="both",expand=True)
 
+cont=1
+marcoHora= ttk.Frame(ventana)
+scrollHora= ttk.Scrollbar(marcoHora,orient="vertical")
+listaHora=tk.Listbox(marcoHora,font=("Arial",16),cursor="hand2",selectmode="single",exportselection=False,yscrollcommand=scrollHora.set)
+hora=0
+while hora < 24:
+   if hora < 10:
+      listaHora.insert(cont,f"0{hora}")
+   else:
+      listaHora.insert(cont,hora)
+   cont+=1
+   hora+=1
+scrollHora.config(command=listaHora.yview)
+scrollHora.pack(side="right",fill="y")
+listaHora.pack(side="left",fill="both",expand=True)
+
+cont=1
+marcoMinuto= ttk.Frame(ventana)
+scrollMinuto= ttk.Scrollbar(marcoMinuto,orient="vertical")
+listaMinuto= tk.Listbox(marcoMinuto,font=("Arial",16),cursor="hand2",selectmode="single",exportselection=False,yscrollcommand=scrollMinuto.set)
+minuto=0
+while minuto < 60:
+   if minuto < 10:
+      listaMinuto.insert(cont,f"0{minuto}")
+   else:
+      listaMinuto.insert(cont,minuto)
+   cont+=1
+   minuto+=1
+scrollMinuto.config(command=listaHora.yview)
+scrollMinuto.pack(side="right",fill="y")
+listaMinuto.pack(side="left",fill="both",expand=True)
 
 def encontrarNombreOrigen(event):
    global nombreOrigen
@@ -177,8 +332,10 @@ def encontrarNombreOrigen(event):
    nombreOrigen=listaOrigen.get(indice)
    cambioOrigen=True
    marcoOrigen.place_forget()
-   textoOrigen.delete(0,"end")
-   textoOrigen.insert(0,nombreOrigen)
+   textoOrigen.configure(text=nombreOrigen)
+   #textoOrigen.delete(0,"end")
+
+   #textoOrigen.insert(0,nombreOrigen)
    #origenEscogido.insert(nombreOrigen)
    #origenEscogido.pack()
 
@@ -190,22 +347,44 @@ def encontrarNombreDestino(event):
    nombreDestino=listaDestino.get(indice)
    cambioDestino=True
    marcoDestino.place_forget()
-   textoDestino.delete(0,"end")
-   textoDestino.insert(0,nombreDestino)
+   #textoDestino.delete(0,"end")
+   #textoDestino.insert(0,nombreDestino)
+   textoDestino.configure(text=nombreDestino)
 
-def listaseleccionOrigen(event):
-   marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
-   marcoOrigen.lift()
+def encontrarHora(event):
+   global horaActual
+   global textoHora
+   global cambioHora
+   indice=listaHora.curselection()
+   horaActual = listaHora.get(indice)
+   cambioHora=True
+   marcoHora.place_forget()
+   textoHora.configure(text=horaActual)
+
+def encontrarMinuto(event):
+   global minutoActual
+   global textoMinuto
+   global cambioMinuto
+   indice=listaMinuto.curselection()
+   minutoActual= listaMinuto.get(indice)
+   cambioMinuto=True
+   marcoMinuto.place_forget()
+   textoMinuto.configure(text=minutoActual)
+#def listaseleccionOrigen(event):
+#   marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
+#   marcoOrigen.lift()
 
 
-def listaseleccionDestino(event):
-   marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
-   marcoDestino.lift
+#def listaseleccionDestino(event):
+#   marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
+#   marcoDestino.lift()
 
 listaOrigen.bind("<<ListboxSelect>>",encontrarNombreOrigen)
 listaDestino.bind("<<ListboxSelect>>",encontrarNombreDestino)
-textoOrigen.bind("<Button-1>",listaseleccionOrigen)
-textoDestino.bind("<Button-1>",listaseleccionDestino)
+listaHora.bind("<<ListboxSelect>>",encontrarHora)
+listaMinuto.bind("<<ListboxSelect>>",encontrarMinuto)
+#textoOrigen.bind("<Button-1>",listaseleccionOrigen)
+#textoDestino.bind("<Button-1>",listaseleccionDestino)
  
 dibujar_grafo()
 ventana.mainloop()
