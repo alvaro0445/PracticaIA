@@ -116,17 +116,19 @@ def dibujar_grafo(ruta=None):
 def llegada(coste):
    global minutoActual
    global horaActual
-   minutoActual= int(minutoActual)
-   horaActual= int(horaActual)
+   minuto=minutoActual
+   hora=horaActual
+   minuto= int(minuto)
+   hora= int(hora)
 
    carreoHora=0
-   minutoActual=minutoActual+coste
-   while minutoActual>60:
-      minutoActual=minutoActual-60
+   minuto=minuto+coste
+   while minuto>60:
+      minuto=minuto-60
       carreoHora+=1
    
-   horaActual+=carreoHora
-   return horaActual,minutoActual
+   hora+=carreoHora
+   return hora,minuto
 
 def calculo():
    global cambioOrigen
@@ -137,6 +139,9 @@ def calculo():
    global nombreDestino
    global horaActual
    global minutoActual
+   global resumenHoraLlegada
+   global resumenHoraSalida
+   global resumenTiempo
    if cambioOrigen==False and cambioDestino==False:
       messagebox.showerror("Error en Paradas","No se ha introducido ningún origen ni destino")
    elif cambioOrigen==False:
@@ -154,16 +159,17 @@ def calculo():
       imprimir_ruta(rutaprueba,coste,accesible)
       dibujar_grafo(rutaprueba)
       horaLlegada,minutoLlegada=llegada(coste)
-      if horaLlegada < 10 and minutoLlegada < 10:
-         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a 0{horaLlegada}:0{minutoLlegada}")
-      elif horaLlegada < 10:
-         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a 0{horaLlegada}:{minutoLlegada}")
-      elif minutoLlegada < 10:
-         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:0{minutoLlegada}")
-      else:
-         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
+      if horaLlegada < 10:
+         horaLlegada=f"0{horaLlegada}"
+
+      if minutoLlegada < 10:
+         minutoLlegada=f"0{minutoLlegada}"
+
+      messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
       
-      
+      resumenHoraLlegada.configure(text=f"Hora de Llegada: {horaLlegada}:{minutoLlegada}")
+      resumenHoraSalida.configure(text=f"Hola de Salida: {horaActual}:{minutoActual}")
+      resumenTiempo.configure(text=f"Tiempo: {coste} minutos")
       nombreOrigen="Selecciona Origen"
       textoOrigen.configure(text=nombreOrigen)
       cambioOrigen=False
@@ -351,6 +357,19 @@ while minuto < 60:
 scrollMinuto.config(command=listaHora.yview)
 scrollMinuto.pack(side="right",fill="y")
 listaMinuto.pack(side="left",fill="both",expand=True)
+
+marcoResumen=tk.Frame(ventana)
+marcoResumen.configure(bg="#AB0808")
+marcoResumen.pack(pady=(30,0),side="left")
+
+tk.Label(marcoResumen,text="Resumen",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff").grid(row=0,column=1,sticky="w",padx=1)
+
+resumenHoraSalida=tk.Label(marcoResumen,text="Hora de Salida:",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff")
+resumenHoraSalida.grid(row=1,column=1,sticky="w",padx=1)
+resumenHoraLlegada=tk.Label(marcoResumen,text="Hora de Llegada:",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff")
+resumenHoraLlegada.grid(row=2,column=1,sticky="w",padx=1)
+resumenTiempo=tk.Label(marcoResumen,text="Tiempo:",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff")
+resumenTiempo.grid(row=3,column=1,sticky="w",padx=1)
 
 def encontrarNombreOrigen(event):
    global nombreOrigen
