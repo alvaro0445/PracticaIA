@@ -24,9 +24,10 @@ horaActual=-1
 minutoActual=-1
 
 
-
+customtkinter.set_appearance_mode("dark")
 
 ventana =  tk.Tk()
+ventana.configure(bg="#121212")
 
 #Dibujar grafo
 ANCHO_MAPA, ALTO_MAPA, MARGEN = 920, 470, 40
@@ -66,11 +67,11 @@ def dibujar_grafo(ruta=None):
          #if(linea1.startswith('B') and minusvalia.get()):
             #canvas.create_line(x1, y1, x2, y2, fill="#FF00DD", width=1.5)
          if(linea1 == 'L1'):
-            canvas.create_line(x1, y1, x2, y2, fill="#FFF706", width=1.5)
+            canvas.create_line(x1, y1, x2, y2, fill="#F4D03F", width=1.5)
          if(linea1 == 'L2'):
-            canvas.create_line(x1, y1, x2, y2, fill="#00FD33", width=1.5)
+            canvas.create_line(x1, y1, x2, y2, fill="#2ECC71", width=1.5)
          if(linea1 == 'L3'):
-            canvas.create_line(x1, y1, x2, y2, fill="#FE0000", width=1.5)
+            canvas.create_line(x1, y1, x2, y2, fill="#E74C3C", width=1.5)
    if accesible.get():
          for (est1, linea1), (est2, linea2) in GRAFO_ACC.edges():
                if est1 != est2 and linea1.startswith('B'):
@@ -98,8 +99,8 @@ def dibujar_grafo(ruta=None):
 
 
       y_aux = y + 8 if cont % 2 == 0 else y - 8
-      canvas.create_text(x, y_aux, text=est, fill="#cccccc", font=("Arial", 8, "bold"))
-      canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#999999", outline="")
+      canvas.create_text(x, y_aux, text=est, fill="#EEEEEE", font=("Segoe UI", 9, "bold"))
+      canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#00B4D8", outline="#FFFFFF", width=1)
       cont = cont+1
    #Ruta calculada
    if ruta:
@@ -109,10 +110,10 @@ def dibujar_grafo(ruta=None):
         est2, linea2 = ruta_completa[i + 1]
         x1, y1 = coord_a_xy(est1,linea1)
         x2, y2 = coord_a_xy(est2,linea2)
-        canvas.create_line(x1, y1, x2, y2, fill="#00ffee", width=3)
+        canvas.create_line(x1, y1, x2, y2, fill="#00FFFF", width=3)
       for est, linea in ruta_completa:
         x, y = coord_a_xy(est,linea)
-        canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="#ff3b30", outline="white")
+        canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="#F72585", outline="white", width=2)
 
 def llegada(coste):
    global minutoActual
@@ -124,7 +125,7 @@ def llegada(coste):
 
    carreoHora=0
    minuto=minuto+coste
-   while minuto>60:
+   while minuto>=60:
       minuto=minuto-60
       carreoHora+=1
    
@@ -164,7 +165,7 @@ def calculo():
       if coste == float('inf'): 
          messagebox.showwarning("Fallo","Ruta no disponible")
       else:
-         imprimir_ruta(rutaprueba,coste,accesible)
+         imprimir_ruta(rutaprueba,coste,accesible.get())
          dibujar_grafo(rutaprueba)
          horaLlegada,minutoLlegada=llegada(coste)
          if horaLlegada < 10:
@@ -176,7 +177,7 @@ def calculo():
          messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
       
          resumenHoraLlegada.configure(text=f"Hora de Llegada: {horaLlegada}:{minutoLlegada}")
-         resumenHoraSalida.configure(text=f"Hola de Salida: {horaActual}:{minutoActual}")
+         resumenHoraSalida.configure(text=f"Hora de Salida: {horaActual}:{minutoActual}")
          resumenTiempo.configure(text=f"Tiempo: {coste} minutos")
          nombreOrigen="Selecciona Origen"
          textoOrigen.configure(text=nombreOrigen)
@@ -218,20 +219,15 @@ ventana.title("Aplicación Metro Monterrey")
 ventana.geometry("1220x860")  #"1920x1080" valor original
 ventana.configure(bg="#1e1e1e")
 
-titulo = tk.Frame(ventana)
-titulo.configure(bg="#1e1e1e")
-titulo.pack(fill="x")
-tk.Label(titulo, text="Metro Monterrey",bg="#0a38ae",font=("Lexend",30,"bold")).pack(pady=(10,0))
+titulo = customtkinter.CTkLabel(ventana, text="Metro Monterrey", font=("Segoe UI", 36, "bold"), text_color="#00B4D8")
+titulo.pack(pady=(20, 0))
 
-subtit = tk.Frame(ventana)
-subtit.configure(bg="#1e1e1e")
-subtit.pack(fill="x")
-tk.Label(subtit,text="Encuentra la mejor ruta de forma rápida",bg="#AB0808",font=("Lexend",25)).pack(pady=(0,10))
+subtit = customtkinter.CTkLabel(ventana, text="Encuentra la mejor ruta de forma rápida", font=("Segoe UI", 18), text_color="#A0A0A0")
+subtit.pack(pady=(0, 20))
 
-busq = tk.Frame(ventana)
-busq.configure(bg="#1e1e1e")
-busq.pack(pady=(40,0))
-tk.Label(busq,text="Origen",font=("Arial",18),fg="#ffffff",bg="#1e1e1e").grid(row=0,column=0,sticky="w",padx=10)
+busq = tk.Frame(ventana, bg="#1e1e1e")
+busq.pack(pady=10)
+tk.Label(busq,text="Origen",font=("Segoe UI",16),fg="#ffffff",bg="#1e1e1e").grid(row=0,column=0,sticky="w",padx=10)
 
 
 def listaseleccionOrigen():
@@ -275,44 +271,40 @@ def listaseleccionMinuto():
       marcoMinuto.place(in_=textoMinuto,relx=0,rely=1,relwidth=1)
       marcoMinuto.lift()
 
-textoOrigen = customtkinter.CTkButton(busq, width=295,text="Selecciona Origen",font=("Arial",18),fg_color="#0a38ae",command=listaseleccionOrigen)
+textoOrigen = customtkinter.CTkButton(busq, width=295,text="Selecciona Origen",font=("Segoe UI",16),fg_color="#2B2B2B", hover_color="#3A3A3A", corner_radius=10, command=listaseleccionOrigen)
 textoOrigen.grid(row=1,column=0,padx=10,pady=(0,5))
 textoOrigen.grid_propagate(False)
 tk.Label(busq,text="Destino",font=("Arial",18),fg="#ffffff",bg="#1e1e1e").grid(row=0,column=1,sticky="w",padx=10)
-textoDestino = customtkinter.CTkButton(busq,width=295,text="Selecciona Destino",font=("Arial",18),fg_color="#AB0808",command=listaseleccionDestino)
+textoDestino = customtkinter.CTkButton(busq, width=295, text="Selecciona Destino", font=("Segoe UI", 16), fg_color="#2B2B2B", hover_color="#3A3A3A", corner_radius=10, command=listaseleccionDestino)
 textoDestino.grid(row=1,column=1,padx=10,pady=(0,5))
 textoDestino.grid_propagate(False)
 
 opciones = tk.Frame(ventana)
 opciones.configure(bg="#1e1e1e")
 opciones.pack(pady=(20,0))
-tk.Label(opciones,text="Hora de salida",font=("Arial",16),bg="#1e1e1e",fg="#ffffff").grid(row=0,sticky="w",padx=10)
+tk.Label(opciones,text="Hora de salida",font=("Segoe UI",16),bg="#1e1e1e",fg="#ffffff").grid(row=0,sticky="w",padx=10)
 #textoHora=ttk.Entry(opciones,width="25",font=("Arial",10,"bold"))
 #textoHora.grid(row=1,column=0,padx=10,pady=(0,5))
 
 
 
-textoHora=customtkinter.CTkButton(opciones,text="Hora", font=("Arial",16,"bold"),fg_color="#0a38ae",command=listaseleccionHora)
+textoHora= customtkinter.CTkButton(opciones, text="Hora", font=("Segoe UI", 14, "bold"), fg_color="#2B2B2B", hover_color="#3A3A3A", width=80, corner_radius=8, command=listaseleccionHora)
 textoHora.grid(row=1,column=0,padx=10,pady=(0,5))
 textoHora.grid_propagate(False)
 
-tk.Label(opciones,text=":",font=("Arial",16),bg="#1e1e1e",fg="#ffffff").grid(row=1,column=1,sticky="w",padx=1)
+tk.Label(opciones,text=":",font=("Segoe UI",16),bg="#1e1e1e",fg="#ffffff").grid(row=1,column=1,sticky="w",padx=1)
 
-textoMinuto=customtkinter.CTkButton(opciones,text="Minuto", font=("Arial",16,"bold"),fg_color="#AB0808",command=listaseleccionMinuto)
+textoMinuto = customtkinter.CTkButton(opciones, text="Minuto", font=("Segoe UI", 14, "bold"), fg_color="#2B2B2B", hover_color="#3A3A3A", width=80, corner_radius=8, command=listaseleccionMinuto)
 textoMinuto.grid(row=1,column=2,padx=10,pady=(0,5))
 textoMinuto.grid_propagate(False)
 
-estiloCheck = ttk.Style()
-estiloCheck.configure("A.TCheckbutton",font=("Arial",14),background="#1e1e1e",foreground="#ffffff")
-
 accesible = tk.BooleanVar()
-acces = ttk.Checkbutton(opciones,text="Accesibilidad",variable=accesible,style="A.TCheckbutton", command=dibujar_grafo)
-acces.grid(row=1,column=3,padx=10,pady=(0,5))
+acces = customtkinter.CTkCheckBox(opciones, text="Accesibilidad", variable=accesible, font=("Segoe UI", 14), text_color="#FFFFFF", fg_color="#00B4D8", hover_color="#0077B6", command=dibujar_grafo)
+acces.grid(row=1, column=3, padx=10, pady=(0,5))
 
-
-lluvia=tk.BooleanVar()
-llueve = ttk.Checkbutton(opciones,text="Está lloviendo",variable=lluvia,style="A.TCheckbutton")
-llueve.grid(row=1,column=4,padx=10,pady=(0,5))
+lluvia = tk.BooleanVar()
+llueve = customtkinter.CTkCheckBox(opciones, text="Está lloviendo", variable=lluvia, font=("Segoe UI", 14), text_color="#FFFFFF", fg_color="#00B4D8", hover_color="#0077B6")
+llueve.grid(row=1, column=4, padx=10, pady=(0,5))
 
 def confirmar():
    print("Origen: "+ textoOrigen.get() + "  Destino: "+ textoDestino.get() + "  Horario: "+ textoHora.get() + "  Esta lloviendo: " + str(lluvia.get()))
@@ -321,10 +313,10 @@ zonabotones= tk.Frame(ventana)
 zonabotones.configure(bg="#1e1e1e")
 zonabotones.pack(pady=(30,0))
 
-btnConfirm=customtkinter.CTkButton(zonabotones,text="Buscar Ruta",font=("Arial",16,"bold"),fg_color="#0a38ae",command=calculo)
+btnConfirm = customtkinter.CTkButton(zonabotones, text="Buscar Ruta", font=("Segoe UI", 16, "bold"), fg_color="#00B4D8", hover_color="#0077B6", height=40, width=150, corner_radius=10, command=calculo)
 btnConfirm.grid(row=1,column=1,padx=10,pady=(0,5))
 
-botonAmpliaMapa=customtkinter.CTkButton(zonabotones,text="Ampliar mapa",font=("Arial",16,"bold"),fg_color="#AB0808",command=mapa_amplio)
+botonAmpliaMapa = customtkinter.CTkButton(zonabotones, text="Ampliar mapa", font=("Segoe UI", 16, "bold"), fg_color="#2B2B2B", hover_color="#3A3A3A", height=40, width=150, corner_radius=10, command=mapa_amplio)
 botonAmpliaMapa.grid(row=1,column=2,padx=10,pady=(0,5))
 
 cont=1
@@ -383,17 +375,17 @@ scrollMinuto.config(command=listaHora.yview)
 scrollMinuto.pack(side="right",fill="y")
 listaMinuto.pack(side="left",fill="both",expand=True)
 
-marcoResumen = tk.Frame(ventana, bg="#AB0808", padx=8, pady=8)
-marcoResumen.place(x=15, rely=0.68, anchor="w")
+marcoResumen = customtkinter.CTkFrame(ventana, fg_color="#252525", corner_radius=10, border_width=1, border_color="#333333")
+marcoResumen.place(x=20, rely=0.68, anchor="w")
 
-tk.Label(marcoResumen,text="Resumen",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff").grid(row=0,column=1,sticky="w",padx=1)
+customtkinter.CTkLabel(marcoResumen, text="Resumen", font=("Segoe UI", 18, "bold"), text_color="#00B4D8").grid(row=0, column=1, sticky="w", padx=15, pady=(10,5))
 
-resumenHoraSalida=tk.Label(marcoResumen,text="Hora de Salida:",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff")
-resumenHoraSalida.grid(row=1,column=1,sticky="w",padx=1)
-resumenHoraLlegada=tk.Label(marcoResumen,text="Hora de Llegada:",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff")
-resumenHoraLlegada.grid(row=2,column=1,sticky="w",padx=1)
-resumenTiempo=tk.Label(marcoResumen,text="Tiempo:",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff")
-resumenTiempo.grid(row=3,column=1,sticky="w",padx=1)
+resumenHoraSalida = customtkinter.CTkLabel(marcoResumen, text="Hora de Salida:", font=("Segoe UI", 14), text_color="#FFFFFF")
+resumenHoraSalida.grid(row=1, column=1, sticky="w", padx=15, pady=2)
+resumenHoraLlegada = customtkinter.CTkLabel(marcoResumen, text="Hora de Llegada:", font=("Segoe UI", 14), text_color="#FFFFFF")
+resumenHoraLlegada.grid(row=2, column=1, sticky="w", padx=15, pady=2)
+resumenTiempo = customtkinter.CTkLabel(marcoResumen, text="Tiempo:", font=("Segoe UI", 14), text_color="#FFFFFF")
+resumenTiempo.grid(row=3, column=1, sticky="w", padx=15, pady=(2,10))
 
 def encontrarNombreOrigen(event):
    global nombreOrigen
@@ -454,10 +446,15 @@ def encontrarMinuto(event):
 #   marcoOrigen.lift()
 
 
+#para poner estilo oscuro en la lista que se despliega
+for lb in (listaOrigen, listaDestino, listaHora, listaMinuto):
+   lb.configure(bg="#2B2B2B", fg="#FFFFFF", font=("Segoe UI",14),
+                selectbackground="#00B4D8", selectforeground="#FFFFFF",
+                highlightthickness=0, borderwidth=0, activestyle="none")
+
 #def listaseleccionDestino(event):
 #   marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
 #   marcoDestino.lift()
-
 listaOrigen.bind("<<ListboxSelect>>",encontrarNombreOrigen)
 listaDestino.bind("<<ListboxSelect>>",encontrarNombreDestino)
 listaHora.bind("<<ListboxSelect>>",encontrarHora)
