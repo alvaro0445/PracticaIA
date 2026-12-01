@@ -156,33 +156,40 @@ def calculo():
    elif cambioMinuto==False:
       messagebox.showerror("Error en el minuto","No se ha introducido el minuto de salida")
    else:
-      rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino,accesible.get(),lluvia.get())
-      imprimir_ruta(rutaprueba,coste,accesible)
-      dibujar_grafo(rutaprueba)
-      horaLlegada,minutoLlegada=llegada(coste)
-      if horaLlegada < 10:
-         horaLlegada=f"0{horaLlegada}"
+      hora_sel = int(horaActual)
+      minuto_sel = int(minutoActual)
 
-      if minutoLlegada < 10:
-         minutoLlegada=f"0{minutoLlegada}"
+      rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino,hora_sel,minuto_sel,accesible.get(),lluvia.get())
 
-      messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
+      if coste == float('inf'): 
+         messagebox.showwarning("Fallo","Ruta no disponible")
+      else:
+         imprimir_ruta(rutaprueba,coste,accesible)
+         dibujar_grafo(rutaprueba)
+         horaLlegada,minutoLlegada=llegada(coste)
+         if horaLlegada < 10:
+            horaLlegada=f"0{horaLlegada}"
+
+         if minutoLlegada < 10:
+            minutoLlegada=f"0{minutoLlegada}"
+
+         messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
       
-      resumenHoraLlegada.configure(text=f"Hora de Llegada: {horaLlegada}:{minutoLlegada}")
-      resumenHoraSalida.configure(text=f"Hola de Salida: {horaActual}:{minutoActual}")
-      resumenTiempo.configure(text=f"Tiempo: {coste} minutos")
-      nombreOrigen="Selecciona Origen"
-      textoOrigen.configure(text=nombreOrigen)
-      cambioOrigen=False
-      nombreDestino="Selecciona Destino"
-      textoDestino.configure(text=nombreDestino)
-      cambioDestino=False
-      horaActual="Hora"
-      textoHora.configure(text=horaActual)
-      cambioHora=False
-      minutoActual="Minuto"
-      textoMinuto.configure(text=minutoActual)
-      cambioMinuto=False
+         resumenHoraLlegada.configure(text=f"Hora de Llegada: {horaLlegada}:{minutoLlegada}")
+         resumenHoraSalida.configure(text=f"Hola de Salida: {horaActual}:{minutoActual}")
+         resumenTiempo.configure(text=f"Tiempo: {coste} minutos")
+         nombreOrigen="Selecciona Origen"
+         textoOrigen.configure(text=nombreOrigen)
+         cambioOrigen=False
+         nombreDestino="Selecciona Destino"
+         textoDestino.configure(text=nombreDestino)
+         cambioDestino=False
+         horaActual="Hora"
+         textoHora.configure(text=horaActual)
+         cambioHora=False
+         minutoActual="Minuto"
+         textoMinuto.configure(text=minutoActual)
+         cambioMinuto=False
 
 def mapa_amplio():
    ventana_mapa = tk.Toplevel(ventana)

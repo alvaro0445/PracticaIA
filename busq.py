@@ -151,10 +151,11 @@ def construir_grafo_accesible(datos_json):
 GRAFO_NORMAL =  construir_grafo_normal(datos)
 GRAFO_ACC =  construir_grafo_accesible(datos)
 
-def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesible = True, llueve = False):
+def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto, solo_accesible = True, llueve = False):
 
     if(nombre_origen == None or nombre_destino == None): return None, 0
 
+    minuto_salida = int(hora) * 60 + int(minuto)
 
     grafo = GRAFO_ACC if solo_accesible else GRAFO_NORMAL
 
@@ -190,8 +191,29 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesibl
 
     mejor_ruta = None
     mejor_coste = float('inf')
+    
 
     for org in lineas_origen:
+
+        espera = None
+
+        for franja in datos_json['Lineas_horarios'][org]:
+            h_ini, m_ini = map(int, franja['inicio'].split(':'))
+            h_fin, m_fin = map(int, franja['fin'].split(':'))
+            inicio = h_ini * 60 + m_ini
+            fin = h_fin * 60 + m_fin
+
+            if inicio <= minuto_salida < fin:
+                freq = franja['frecuencia_min']
+                resto = (minuto_salida - inicio) % freq
+                espera = 0 if resto == 0 else freq - resto
+                break
+            
+
+        # Si ninguna franja cubre esa hora, la línea está cerrada
+        if espera is None:
+            continue
+
         for dest in lineas_destino:
             nodo_origen = (nombre_origen, org)
             nodo_destino = (nombre_destino, dest)
@@ -206,6 +228,8 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesibl
                 coste = nx.astar_path_length(grafo, nodo_origen, nodo_destino,
                                              heuristic=heuristica, weight=peso_arista_lluvia)
 
+                coste += espera
+
                 if org.startswith('B'):
                     coste += TIEMPO_TRANSBORDO
                 
@@ -219,8 +243,10 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, solo_accesibl
             except nx.NetworkXNoPath:
                 continue
 
+    #calculo de cuanto queda para el siguiente
+
     if mejor_ruta is None:
-        return None, 0
+        return None, float('inf')
     return mejor_ruta, mejor_coste
 
 
