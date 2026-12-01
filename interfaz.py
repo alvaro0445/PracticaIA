@@ -29,9 +29,9 @@ minutoActual=-1
 ventana =  tk.Tk()
 
 #Dibujar grafo
-ANCHO_MAPA, ALTO_MAPA, MARGEN = 750, 320, 30
-canvas = tk.Canvas(ventana, width=750, height=320, bg="#1e1e1e", highlightthickness=0)
-canvas.place(relx=0.5, rely=1.0, anchor="s", y=-15)
+ANCHO_MAPA, ALTO_MAPA, MARGEN = 920, 470, 40
+canvas = tk.Canvas(ventana, width=ANCHO_MAPA, height=ALTO_MAPA, bg="#1e1e1e", highlightthickness=0)
+canvas.place(x=275, rely=1.0, anchor="sw", y=-15)
 lats = [info["coordenadas"]["lat"] for info in datos["estaciones"].values()]
 lons = [info["coordenadas"]["lon"] for info in datos["estaciones"].values()]
 min_lat, max_lat = min(lats), max(lats)
@@ -50,6 +50,7 @@ def coord_a_xy(estacion, linea=None):
 
    return x, y
 
+
 def dibujar_grafo(ruta=None):
    canvas.delete("all")
    grafo = GRAFO_ACC if accesible.get() else GRAFO_NORMAL
@@ -65,11 +66,11 @@ def dibujar_grafo(ruta=None):
          #if(linea1.startswith('B') and minusvalia.get()):
             #canvas.create_line(x1, y1, x2, y2, fill="#FF00DD", width=1.5)
          if(linea1 == 'L1'):
-            canvas.create_line(x1, y1, x2, y2, fill="#0BF103", width=1.5)
+            canvas.create_line(x1, y1, x2, y2, fill="#FFF706", width=1.5)
          if(linea1 == 'L2'):
-            canvas.create_line(x1, y1, x2, y2, fill="#F0F008", width=1.5)
+            canvas.create_line(x1, y1, x2, y2, fill="#00FD33", width=1.5)
          if(linea1 == 'L3'):
-            canvas.create_line(x1, y1, x2, y2, fill="#1206F0", width=1.5)
+            canvas.create_line(x1, y1, x2, y2, fill="#FE0000", width=1.5)
    if accesible.get():
          for (est1, linea1), (est2, linea2) in GRAFO_ACC.edges():
                if est1 != est2 and linea1.startswith('B'):
@@ -95,10 +96,10 @@ def dibujar_grafo(ruta=None):
       estaciones_dibujadas.add(est)
       x, y = coord_a_xy(est,linea)
 
-      if(cont%2==0): y_aux = y + 5
-      else: y_aux = y - 5
-      canvas.create_text(x, y_aux , text=est, fill="#cccccc", font=("Arial", 7,"bold")) 
-      canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#999999", outline="")
+
+      y_aux = y + 8 if cont % 2 == 0 else y - 8
+      canvas.create_text(x, y_aux, text=est, fill="#cccccc", font=("Arial", 8, "bold"))
+      canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#999999", outline="")
       cont = cont+1
    #Ruta calculada
    if ruta:
@@ -108,7 +109,7 @@ def dibujar_grafo(ruta=None):
         est2, linea2 = ruta_completa[i + 1]
         x1, y1 = coord_a_xy(est1,linea1)
         x2, y2 = coord_a_xy(est2,linea2)
-        canvas.create_line(x1, y1, x2, y2, fill="#ff3b30", width=3)
+        canvas.create_line(x1, y1, x2, y2, fill="#00ffee", width=3)
       for est, linea in ruta_completa:
         x, y = coord_a_xy(est,linea)
         canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="#ff3b30", outline="white")
@@ -184,13 +185,30 @@ def calculo():
       cambioMinuto=False
 
 def mapa_amplio():
-   canvas.create_window()
+   ventana_mapa = tk.Toplevel(ventana)
+   ventana_mapa.title("Mapa Oficial - Metro Monterrey")
+   ventana_mapa.configure(bg="#1e1e1e")
+
+   img_original = tk.PhotoImage(file="MapaMetro.png")
+   alto_objetivo = int(ventana.winfo_screenheight() * 0.80)
+   factor = (img_original.height() // alto_objetivo) + 1
+   img_grande = img_original.subsample(factor, factor)
+
+   etiqueta_mapa = tk.Label(ventana_mapa, image=img_grande, bg="#1e1e1e")
+   etiqueta_mapa.image = img_grande
+   etiqueta_mapa.pack(padx=15, pady=15)
+
+
+
+
+
+
 
 
 #Diseño ventana
 
 ventana.title("Aplicación Metro Monterrey")
-ventana.geometry("1000x750")  #"1920x1080" valor original
+ventana.geometry("1220x860")  #"1920x1080" valor original
 ventana.configure(bg="#1e1e1e")
 
 titulo = tk.Frame(ventana)
@@ -358,9 +376,8 @@ scrollMinuto.config(command=listaHora.yview)
 scrollMinuto.pack(side="right",fill="y")
 listaMinuto.pack(side="left",fill="both",expand=True)
 
-marcoResumen=tk.Frame(ventana)
-marcoResumen.configure(bg="#AB0808")
-marcoResumen.pack(pady=(30,0),side="left")
+marcoResumen = tk.Frame(ventana, bg="#AB0808", padx=8, pady=8)
+marcoResumen.place(x=15, rely=0.68, anchor="w")
 
 tk.Label(marcoResumen,text="Resumen",font=("Arial",16,"bold"),bg="#AB0808",fg="#ffffff").grid(row=0,column=1,sticky="w",padx=1)
 
