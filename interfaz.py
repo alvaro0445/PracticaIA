@@ -192,7 +192,16 @@ def calculo():
 
          lineas_texto = []
          for estacion, linea in ruta_expandida:
-            lineas_texto.append(f"{estacion} ({linea})")
+            if linea in datos['nombres_lineas_bus']:
+               nombre_linea = datos['nombres_lineas_bus'][linea]
+            elif linea.startswith('L'):
+               nombre_linea = f"Línea {linea[1]}"
+            else:
+               nombre_linea = linea
+                     
+            lineas_texto.append(f"{estacion} ({nombre_linea})")
+
+
          textoItinerario.configure(state="normal")
          textoItinerario.delete("1.0", "end")
          textoItinerario.insert("1.0", "\n".join(lineas_texto))
