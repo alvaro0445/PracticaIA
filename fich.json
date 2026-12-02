@@ -52,7 +52,7 @@
         {"inicio": "06:20", "fin": "24:00", "frecuencia_min": 20}
       ],
       "B4": [
-        {"inicio": "06:00", "fin": "23:00", "frecuencia_min": 15}
+        {"inicio": "06:00", "fin": "24:00", "frecuencia_min": 15}
       ],
       "B5": [
         {"inicio": "06:00", "fin": "24:00", "frecuencia_min": 15}
@@ -61,13 +61,13 @@
         {"inicio": "06:00", "fin": "24:00", "frecuencia_min": 15}
       ],
       "B7": [
-        {"inicio": "06:00", "fin": "23:00", "frecuencia_min": 10}
+        {"inicio": "06:00", "fin": "24:00", "frecuencia_min": 10}
       ],
       "B8": [
-        {"inicio": "06:00", "fin": "23:00", "frecuencia_min": 15}
+        {"inicio": "06:00", "fin": "24:00", "frecuencia_min": 15}
       ],
       "B9": [
-        {"inicio": "06:00", "fin": "23:00", "frecuencia_min": 20}
+        {"inicio": "06:00", "fin": "24:00", "frecuencia_min": 20}
       ]
     },
 

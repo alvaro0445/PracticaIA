@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import ttk,messagebox
 import customtkinter
 import json
-from busq import calcular_mejor_ruta,imprimir_ruta,GRAFO_ACC,GRAFO_NORMAL, expandir_ruta
+from busq import calcular_mejor_ruta,imprimir_ruta,GRAFO_ACC,GRAFO_NORMAL, expandir_ruta, diagnostico_sin_ruta
 with open('fich.json', 'r', encoding='utf-8') as archivo:
     datos = json.load(archivo)
 
@@ -91,6 +91,7 @@ def dibujar_grafo(ruta=None):
    #Nodos y nombres del grafo
    estaciones_dibujadas = set()
    cont = 0 #contador para mover donde sale el nombre
+   
    for est, linea in grafo.nodes():
       if est in estaciones_dibujadas:
          continue
@@ -110,10 +111,16 @@ def dibujar_grafo(ruta=None):
         est2, linea2 = ruta_completa[i + 1]
         x1, y1 = coord_a_xy(est1,linea1)
         x2, y2 = coord_a_xy(est2,linea2)
-        canvas.create_line(x1, y1, x2, y2, fill="#00FFFF", width=3)
+        canvas.create_line(x1, y1, x2, y2, fill="#00FFFF", width=3.5)
       for est, linea in ruta_completa:
         x, y = coord_a_xy(est,linea)
         canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="#F72585", outline="white", width=2)
+
+   leyenda = [("Línea 1", "#F4D03F"), ("Línea 2", "#2ECC71"), ("Línea 3", "#E74C3C"), ("Bus (Acc.)", "#FF00DD"), ("Ruta óptima", "#00FFFF")]
+   for idx, (nombre_l, color_l) in enumerate(leyenda):
+      y_l = 18 + idx * 18
+      canvas.create_line(ANCHO_MAPA - 135, y_l, ANCHO_MAPA - 110, y_l, fill=color_l, width=3)
+      canvas.create_text(ANCHO_MAPA - 102, y_l, text=nombre_l, fill="#CCCCCC", font=("Segoe UI", 9), anchor="w")
 
 def llegada(coste):
    global minutoActual
@@ -129,7 +136,7 @@ def llegada(coste):
       minuto=minuto-60
       carreoHora+=1
    
-   hora+=carreoHora
+   hora = (hora + carreoHora) % 24
    return hora,minuto
 
 def calculo():
@@ -163,7 +170,8 @@ def calculo():
       rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino,hora_sel,minuto_sel,accesible.get(),lluvia.get())
 
       if coste == float('inf'): 
-         messagebox.showwarning("Fallo","Ruta no disponible")
+         diagnostico = diagnostico_sin_ruta(datos, nombreOrigen, nombreDestino, hora_sel, minuto_sel, accesible.get())
+         messagebox.showwarning("Ruta no disponible", diagnostico)
       else:
          imprimir_ruta(rutaprueba,coste,accesible.get())
          dibujar_grafo(rutaprueba)
@@ -180,7 +188,16 @@ def calculo():
          resumenHoraLlegada.configure(text=f"Hora de Llegada: {horaLlegada}:{minutoLlegada}")
          resumenHoraSalida.configure(text=f"Hora de Salida: {horaActual}:{minutoActual}")
          resumenTiempo.configure(text=f"Tiempo: {coste} minutos")
+         ruta_expandida = imprimir_ruta(rutaprueba, coste, accesible.get())
 
+         lineas_texto = []
+         for estacion, linea in ruta_expandida:
+            lineas_texto.append(f"{estacion} ({linea})")
+         textoItinerario.configure(state="normal")
+         textoItinerario.delete("1.0", "end")
+         textoItinerario.insert("1.0", "\n".join(lineas_texto))
+         textoItinerario.configure(state="disabled")   
+        
 
 def mapa_amplio():
    ventana_mapa = tk.Toplevel(ventana)
@@ -361,12 +378,12 @@ while minuto < 60:
       listaMinuto.insert(cont,minuto)
    cont+=1
    minuto+=1
-scrollMinuto.config(command=listaHora.yview)
+scrollMinuto.config(command=listaMinuto.yview)
 scrollMinuto.pack(side="right",fill="y")
 listaMinuto.pack(side="left",fill="both",expand=True)
 
 marcoResumen = customtkinter.CTkFrame(ventana, fg_color="#252525", corner_radius=10, border_width=1, border_color="#333333")
-marcoResumen.place(x=20, rely=0.68, anchor="w")
+marcoResumen.place(x=20, rely=0.52, anchor="w")
 
 customtkinter.CTkLabel(marcoResumen, text="Resumen", font=("Segoe UI", 18, "bold"), text_color="#00B4D8").grid(row=0, column=1, sticky="w", padx=15, pady=(10,5))
 
@@ -378,6 +395,15 @@ resumenHoraLlegada = customtkinter.CTkLabel(marcoResumen, text="Hora de Llegada:
 resumenHoraLlegada.grid(row=3, column=1, sticky="w", padx=15, pady=2)
 resumenTiempo = customtkinter.CTkLabel(marcoResumen, text="Tiempo:", font=("Segoe UI", 14), text_color="#FFFFFF")
 resumenTiempo.grid(row=4, column=1, sticky="w", padx=15, pady=(2,10))
+
+marcoItinerario = customtkinter.CTkFrame(ventana, fg_color="#252525", corner_radius=10, border_width=1, border_color="#333333")
+marcoItinerario.place(x=20, rely=0.78, anchor="w")
+
+customtkinter.CTkLabel(marcoItinerario, text="Itinerario", font=("Segoe UI", 18, "bold"), text_color="#00B4D8").pack(anchor="w", padx=15, pady=(10, 5))
+
+textoItinerario = customtkinter.CTkTextbox(marcoItinerario, width=215, height=175, font=("Segoe UI", 12), fg_color="#1e1e1e", text_color="#FFFFFF", corner_radius=8)
+textoItinerario.pack(padx=12, pady=(0, 12))
+textoItinerario.configure(state="disabled")
 
 def encontrarNombreOrigen(event):
    global nombreOrigen
@@ -427,6 +453,7 @@ def encontrarMinuto(event):
    global minutoActual
    global textoMinuto
    global cambioMinuto
+   global cambioBotonMinuto
    indice=listaMinuto.curselection()
    minutoActual= listaMinuto.get(indice)
    cambioMinuto=True

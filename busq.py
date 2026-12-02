@@ -254,7 +254,19 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
                 if dest.startswith('B'): 
                     coste += TIEMPO_TRANSBORDO
 
-                if coste < mejor_coste:
+                minuto_llegada = minuto_salida + coste
+                ruta_valida = True
+
+                for estacion, linea in ruta:
+                    franjas = datos_json['Lineas_horarios'][linea][-1]
+                    hora_cierre, minuto_cierre = map(int, franjas['fin'].split(':'))
+                    minuto_cierre_total = hora_cierre * 60 + minuto_cierre
+
+                    if minuto_llegada > minuto_cierre_total:
+                        ruta_valida = False
+                        break
+
+                if ruta_valida and coste < mejor_coste:
                     mejor_ruta = ruta
                     mejor_coste = coste
 
@@ -268,9 +280,63 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
     return mejor_ruta, mejor_coste
 
 
+
+
+def diagnostico_sin_ruta(datos_json, nombre_origen,nombre_destino,hora,minuto,solo_accesible=True):
+    if nombre_origen == nombre_destino:
+        return "El origen y destino elegidos son la misma estación"
+
+    minuto_salida = int(hora) * 60 + int(minuto)
+    grafo = GRAFO_ACC if solo_accesible else GRAFO_NORMAL
+
+    def esta_abierta(linea):
+        for franja in datos_json['Lineas_horarios'][linea]:
+            h_ini, m_ini = map(int, franja['inicio'].split(':'))
+            h_fin, m_fin = map(int, franja['fin'].split(':'))
+            inicio = h_ini * 60 + m_ini
+            fin = h_fin * 60 + m_fin
+
+            if inicio <= minuto_salida < fin:
+                return True
+        return False
+
+    def info_horario(linea):
+        franjas = datos_json['Lineas_horarios'][linea]
+        hora_apertura = franjas[0]['inicio']
+        hora_cierre = franjas[-1]['fin']
+
+        if linea in datos_json['nombres_lineas_bus']:
+            nombre_bus = datos_json['nombres_lineas_bus'][linea]
+            return f"{linea} ({nombre_bus}) abre de {hora_apertura} a {hora_cierre}"
+        else:
+            return f"Línea {linea} abre de {hora_apertura} a {hora_cierre}"
+    
+    
+    cerradas=[]
+    for linea in datos_json['Lineas_horarios']:
+        if not esta_abierta(linea):
+            cerradas.append(info_horario(linea))
+    
+    cierran_pronto = []
+    for linea in datos_json['Lineas_horarios']:
+        franjas = datos_json['Lineas_horarios'][linea][-1]
+        hora_cierre, minuto_cierre = map(int, franjas['fin'].split(':'))
+        minuto_cierre = hora_cierre * 60 + minuto_cierre
+
+        if minuto_salida < minuto_cierre <= minuto_salida + 60:
+            cierran_pronto.append(info_horario(linea))
+
+    todo = cerradas + cierran_pronto
+    if len(todo) > 0:
+        mensaje = "No hay ruta disponible (líneas cerradas o próximas al cierre):\n\n"
+        mensaje += "\n".join(todo)
+        return mensaje
+    
+    return "No existe conexión disponible entre estas estaciones con las opciones seleccionadas."
+
 def expandir_ruta(ruta):
     if not ruta:
-        return []
+        return [] 
 
     ruta_completa = [ruta[0]]
     anterior = ruta[0]
@@ -330,12 +396,13 @@ def imprimir_ruta(ruta, coste, solo_accesible= False):
 
     # Si empieza en bus, indicamos que sale desde la estación hacia la parada
     if ruta_mostrar[0][1].startswith('B'):
-        ruta_mostrar.insert(0, (ruta_mostrar[0][0], 'Estación'))
+        ruta_mostrar.insert(0, (ruta_mostrar[0][0], 'Estación de metro'))
 
     # Si termina en bus, indicamos el paseo final hasta la estación de metro
     if ruta_mostrar[-1][1].startswith('B'):
-        ruta_mostrar.append((ruta_mostrar[-1][0], 'Estación'))
+        ruta_mostrar.append((ruta_mostrar[-1][0], 'Estación de metro'))
 
     print(f"\nRuta: {ruta_mostrar}")
     print(f"Coste: {coste} minutos")
+    return ruta_mostrar
 
