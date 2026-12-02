@@ -30,7 +30,7 @@ ventana =  tk.Tk()
 ventana.configure(bg="#121212")
 
 #Dibujar grafo
-ANCHO_MAPA, ALTO_MAPA, MARGEN = 920, 470, 40
+ANCHO_MAPA, ALTO_MAPA, MARGEN = 1150,520,30
 canvas = tk.Canvas(ventana, width=ANCHO_MAPA, height=ALTO_MAPA, bg="#1e1e1e", highlightthickness=0)
 canvas.place(x=275, rely=1.0, anchor="sw", y=-15)
 lats = [info["coordenadas"]["lat"] for info in datos["estaciones"].values()]
@@ -43,7 +43,7 @@ min_lon, max_lon = min(lons), max(lons)
 def coord_a_xy(estacion, linea=None):
    c = datos["estaciones"][estacion]["coordenadas"]
    x = MARGEN + (c["lon"] - min_lon) / (max_lon - min_lon) * (ANCHO_MAPA - 2 * MARGEN)
-   y = ALTO_MAPA - MARGEN - (c["lat"] - min_lat) / (max_lat - min_lat) * (ALTO_MAPA - 2 * MARGEN)
+   y = ALTO_MAPA - MARGEN - (c["lat"] - min_lat) / (max_lat - min_lat) * (ALTO_MAPA - 77- MARGEN)
 
    if(linea and linea.startswith('B')):
       x = x+9
@@ -99,8 +99,14 @@ def dibujar_grafo(ruta=None):
       x, y = coord_a_xy(est,linea)
 
 
-      y_aux = y + 8 if cont % 2 == 0 else y - 8
-      canvas.create_text(x, y_aux, text=est, fill="#EEEEEE", font=("Segoe UI", 9, "bold"))
+      #y_aux = y + 8 if cont % 2 == 0 else y - 8
+      if cont % 2 == 0:
+         y_aux = y - 7
+         x_aux=x - 15
+      else:
+         y_aux = y + 7
+         x_aux= x + 15
+      canvas.create_text(x_aux, y_aux, text=est, fill="#EEEEEE", font=("Segoe UI", 9, "bold"))
       canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#00B4D8", outline="#FFFFFF", width=1)
       cont = cont+1
    #Ruta calculada
@@ -332,8 +338,8 @@ zonabotones.pack(pady=(30,0))
 btnConfirm = customtkinter.CTkButton(zonabotones, text="Buscar Ruta", font=("Segoe UI", 16, "bold"), fg_color="#00B4D8", hover_color="#0077B6", height=40, width=150, corner_radius=10, command=calculo)
 btnConfirm.grid(row=1,column=1,padx=10,pady=(0,5))
 
-botonAmpliaMapa = customtkinter.CTkButton(zonabotones, text="Ampliar mapa", font=("Segoe UI", 16, "bold"), fg_color="#2B2B2B", hover_color="#3A3A3A", height=40, width=150, corner_radius=10, command=mapa_amplio)
-botonAmpliaMapa.grid(row=1,column=2,padx=10,pady=(0,5))
+#botonAmpliaMapa = customtkinter.CTkButton(zonabotones, text="Ampliar mapa", font=("Segoe UI", 16, "bold"), fg_color="#2B2B2B", hover_color="#3A3A3A", height=40, width=150, corner_radius=10, command=mapa_amplio)
+#botonAmpliaMapa.grid(row=1,column=2,padx=10,pady=(0,5))
 
 cont=1
 marcoOrigen = ttk.Frame(ventana)
