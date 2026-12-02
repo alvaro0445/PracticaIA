@@ -180,6 +180,18 @@ def llegada(coste):
    hora = (hora + carreoHora) % 24
    return hora,minuto
 
+
+#Limpiamos el resumen e itinerario y ruta
+def limpiar_resultado():
+   resumenTrayecto.configure(text="Trayecto: -")
+   resumenHoraLlegada.configure(text="Hora de Llegada: -")
+   resumenHoraSalida.configure(text="Hora de Salida: -")
+   resumenTiempo.configure(text="Tiempo: -")
+   textoItinerario.configure(state="normal")
+   textoItinerario.delete("1.0", "end")
+   textoItinerario.configure(state="disabled")
+   dibujar_grafo()
+
 #Valida los campos marcados, ejecuta A* y actualiza mapa, resume e itinerario
 def calculo():
    global cambioOrigen
@@ -193,6 +205,8 @@ def calculo():
    global resumenHoraLlegada
    global resumenHoraSalida
    global resumenTiempo
+
+   limpiar_resultado()
    if cambioOrigen==False and cambioDestino==False:
       messagebox.showerror("Error en Paradas","No se ha introducido ningún origen ni destino")
    elif cambioOrigen==False:
