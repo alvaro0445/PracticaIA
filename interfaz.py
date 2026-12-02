@@ -1,4 +1,3 @@
-import random
 import tkinter as tk
 from tkinter import ttk,messagebox
 import customtkinter
@@ -12,8 +11,6 @@ with open('fich.json', 'r', encoding='utf-8') as archivo:
 #Variables globales
 nombreOrigen=None
 nombreDestino=None
-nombreOrigenAnterior=None
-nombreDestinoAnterior=None
 cambioOrigen=False
 cambioDestino=False
 cambioHora=False
@@ -25,13 +22,16 @@ cambioBotonMinuto=False
 horaActual=-1
 minutoActual=-1
 
-
+#Diseño de la ventana
 customtkinter.set_appearance_mode("dark")
 
 ventana =  tk.Tk()
 ventana.configure(bg="#121212")
+ventana.title("Aplicación Metro Monterrey")
+ventana.geometry("1220x860")  #"1920x1080" valor original
+ventana.configure(bg="#1e1e1e")
 
-#Dibujar grafo
+#Dimensiones mapa
 ANCHO_MAPA, ALTO_MAPA, MARGEN = 1150,520,30
 canvas = tk.Canvas(ventana, width=ANCHO_MAPA, height=ALTO_MAPA, bg="#1e1e1e", highlightthickness=0)
 canvas.place(x=275, rely=1.0, anchor="sw", y=-15)
@@ -41,7 +41,7 @@ min_lat, max_lat = min(lats), max(lats)
 min_lon, max_lon = min(lons), max(lons)
 
 
-#dejamos q se pueda llamar sin linea para usar como getter
+#Convierte longitud y latitud en coordenadas x,y para dibujar en el canvas
 def coord_a_xy(estacion, linea=None):
    c = datos["estaciones"][estacion]["coordenadas"]
    x = MARGEN + (c["lon"] - min_lon) / (max_lon - min_lon) * (ANCHO_MAPA - 2 * MARGEN)
@@ -53,7 +53,7 @@ def coord_a_xy(estacion, linea=None):
 
    return x, y
 
-
+#Dibuja las lineas de metro, rutas de bus (cuando accesible), estaciones, leyenda y ruta optima
 def dibujar_grafo(ruta=None):
    canvas.delete("all")
    grafo = GRAFO_ACC if accesible.get() else GRAFO_NORMAL
@@ -65,15 +65,15 @@ def dibujar_grafo(ruta=None):
          x1, y1 = coord_a_xy(est1,linea1)
          x2, y2 = coord_a_xy(est2,linea2)
 
-#pintamos cada linea de un color
-         #if(linea1.startswith('B') and minusvalia.get()):
-            #canvas.create_line(x1, y1, x2, y2, fill="#FF00DD", width=1.5)
+         #pintamos cada linea de un color
          if(linea1 == 'L1'):
             canvas.create_line(x1, y1, x2, y2, fill="#F4D03F", width=1.5)
          if(linea1 == 'L2'):
             canvas.create_line(x1, y1, x2, y2, fill="#2ECC71", width=1.5)
          if(linea1 == 'L3'):
             canvas.create_line(x1, y1, x2, y2, fill="#E74C3C", width=1.5)
+
+   # Si se ha seleccionado modo accesible, dibujamos tramos y paradas de bus
    if accesible.get():
          for (est1, linea1), (est2, linea2) in GRAFO_ACC.edges():
                if est1 != est2 and linea1.startswith('B'):
@@ -87,7 +87,7 @@ def dibujar_grafo(ruta=None):
                x,y = coord_a_xy(est,linea)
                canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#999999", outline="")
                
-   # Nodos y nombres del grafo
+   # Ajuste de posicion de las etiquetas de las estaciones para que haya buena visibilidad de los nombre
    ajustes = {
       "Talleres": (10, 0, "w"),
       "San Bernabe": (7, -5, "w"),
@@ -129,6 +129,7 @@ def dibujar_grafo(ruta=None):
       "Hospital Metropolitano": (0, -7, "s"),
    }
 
+   #Dibujo de los nodos de estacion junto a los nombres
    estaciones_dibujadas = set()
    for est, linea in grafo.nodes():
       if est in estaciones_dibujadas:
@@ -141,7 +142,7 @@ def dibujar_grafo(ruta=None):
       canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#00B4D8", outline="#FFFFFF", width=1)            
 
 
-   
+   #Si existe ruta la resaltamos en el mapa
    if ruta:
       ruta_completa = expandir_ruta(ruta)
       for i in range(len(ruta_completa) - 1):
@@ -154,12 +155,14 @@ def dibujar_grafo(ruta=None):
         x, y = coord_a_xy(est,linea)
         canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="#F72585", outline="white", width=2)
 
+   #Dibujamos leyenda
    leyenda = [("Línea 1", "#F4D03F"), ("Línea 2", "#2ECC71"), ("Línea 3", "#E74C3C"), ("Bus (Acc.)", "#FF00DD"), ("Ruta óptima", "#00FFFF")]
    for idx, (nombre_l, color_l) in enumerate(leyenda):
       y_l = 18 + idx * 18
       canvas.create_line(ANCHO_MAPA - 135, y_l, ANCHO_MAPA - 110, y_l, fill=color_l, width=3)
       canvas.create_text(ANCHO_MAPA - 102, y_l, text=nombre_l, fill="#CCCCCC", font=("Segoe UI", 9), anchor="w")
 
+#Devuelve hora de llegada en base al tiempo de trayecto
 def llegada(coste):
    global minutoActual
    global horaActual
@@ -177,6 +180,7 @@ def llegada(coste):
    hora = (hora + carreoHora) % 24
    return hora,minuto
 
+#Valida los campos marcados, ejecuta A* y actualiza mapa, resume e itinerario
 def calculo():
    global cambioOrigen
    global cambioDestino
@@ -207,11 +211,11 @@ def calculo():
 
       rutaprueba,coste=calcular_mejor_ruta(datos,nombreOrigen,nombreDestino,hora_sel,minuto_sel,accesible.get(),lluvia.get())
 
+      #Sino hay camino viable, msotramos mensaje de error con diagnostico
       if coste == float('inf'): 
          diagnostico = diagnostico_sin_ruta(datos, nombreOrigen, nombreDestino, hora_sel, minuto_sel, accesible.get())
          messagebox.showwarning("Ruta no disponible", diagnostico)
       else:
-         imprimir_ruta(rutaprueba,coste,accesible.get())
          dibujar_grafo(rutaprueba)
          horaLlegada,minutoLlegada=llegada(coste)
          if horaLlegada < 10:
@@ -221,13 +225,15 @@ def calculo():
             minutoLlegada=f"0{minutoLlegada}"
 
          messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
-      
+
+         #Actualizamos resumen e itinerario
          resumenTrayecto.configure(text=f"Trayecto: {nombreOrigen} → {nombreDestino}")
          resumenHoraLlegada.configure(text=f"Hora de Llegada: {horaLlegada}:{minutoLlegada}")
          resumenHoraSalida.configure(text=f"Hora de Salida: {horaActual}:{minutoActual}")
          resumenTiempo.configure(text=f"Tiempo: {coste} minutos")
-         ruta_expandida = imprimir_ruta(rutaprueba, coste, accesible.get())
 
+         #Construccion del itinerario con nombres reales de las lineas
+         ruta_expandida = imprimir_ruta(rutaprueba, coste, accesible.get())
          lineas_texto = []
          for estacion, linea in ruta_expandida:
             if linea in datos['nombres_lineas_bus']:
@@ -246,44 +252,23 @@ def calculo():
          textoItinerario.configure(state="disabled")   
         
 
-def mapa_amplio():
-   ventana_mapa = tk.Toplevel(ventana)
-   ventana_mapa.title("Mapa Oficial - Metro Monterrey")
-   ventana_mapa.configure(bg="#1e1e1e")
-
-   img_original = tk.PhotoImage(file="MapaMetro.png")
-   alto_objetivo = int(ventana.winfo_screenheight() * 0.80)
-   factor = (img_original.height() // alto_objetivo) + 1
-   img_grande = img_original.subsample(factor, factor)
-
-   etiqueta_mapa = tk.Label(ventana_mapa, image=img_grande, bg="#1e1e1e")
-   etiqueta_mapa.image = img_grande
-   etiqueta_mapa.pack(padx=15, pady=15)
 
 
 
 
-
-
-
-
-#Diseño ventana
-
-ventana.title("Aplicación Metro Monterrey")
-ventana.geometry("1220x860")  #"1920x1080" valor original
-ventana.configure(bg="#1e1e1e")
-
+#Cabecera interfaz
 titulo = customtkinter.CTkLabel(ventana, text="Metro Monterrey", font=("Segoe UI", 36, "bold"), text_color="#00B4D8")
 titulo.pack(pady=(20, 0))
 
 subtit = customtkinter.CTkLabel(ventana, text="Encuentra la mejor ruta de forma rápida", font=("Segoe UI", 18), text_color="#A0A0A0")
 subtit.pack(pady=(0, 20))
 
+#Selectores desplegables
 busq = tk.Frame(ventana, bg="#1e1e1e")
 busq.pack(pady=10)
 tk.Label(busq,text="Origen",font=("Segoe UI",16),fg="#ffffff",bg="#1e1e1e").grid(row=0,column=0,sticky="w",padx=10)
 
-
+#Muestran u ocultan listas desplegables
 def listaseleccionOrigen():
    global cambioBotonOrigen
    if cambioBotonOrigen==True:
@@ -333,6 +318,8 @@ textoDestino = customtkinter.CTkButton(busq, width=295, text="Selecciona Destino
 textoDestino.grid(row=1,column=1,padx=10,pady=(0,5))
 textoDestino.grid_propagate(False)
 
+
+#Checkboxes de accesibilidad y lluvia
 opciones = tk.Frame(ventana)
 opciones.configure(bg="#1e1e1e")
 opciones.pack(pady=(20,0))
@@ -360,9 +347,7 @@ lluvia = tk.BooleanVar()
 llueve = customtkinter.CTkCheckBox(opciones, text="Está lloviendo", variable=lluvia, font=("Segoe UI", 14), text_color="#FFFFFF", fg_color="#00B4D8", hover_color="#0077B6")
 llueve.grid(row=1, column=4, padx=10, pady=(0,5))
 
-def confirmar():
-   print("Origen: "+ textoOrigen.get() + "  Destino: "+ textoDestino.get() + "  Horario: "+ textoHora.get() + "  Esta lloviendo: " + str(lluvia.get()))
-
+#Botones de busqueda y ampliacion de mapa
 zonabotones= tk.Frame(ventana)
 zonabotones.configure(bg="#1e1e1e")
 zonabotones.pack(pady=(30,0))
@@ -370,9 +355,7 @@ zonabotones.pack(pady=(30,0))
 btnConfirm = customtkinter.CTkButton(zonabotones, text="Buscar Ruta", font=("Segoe UI", 16, "bold"), fg_color="#00B4D8", hover_color="#0077B6", height=40, width=150, corner_radius=10, command=calculo)
 btnConfirm.grid(row=1,column=1,padx=10,pady=(0,5))
 
-#botonAmpliaMapa = customtkinter.CTkButton(zonabotones, text="Ampliar mapa", font=("Segoe UI", 16, "bold"), fg_color="#2B2B2B", hover_color="#3A3A3A", height=40, width=150, corner_radius=10, command=mapa_amplio)
-#botonAmpliaMapa.grid(row=1,column=2,padx=10,pady=(0,5))
-
+#Listboxes con barra de desplazamiento para cada desplegable
 cont=1
 marcoOrigen = ttk.Frame(ventana)
 scrollOrigen = ttk.Scrollbar(marcoOrigen,orient="vertical")
@@ -429,6 +412,8 @@ scrollMinuto.config(command=listaMinuto.yview)
 scrollMinuto.pack(side="right",fill="y")
 listaMinuto.pack(side="left",fill="both",expand=True)
 
+
+#Panel de resume e itineriario
 marcoResumen = customtkinter.CTkFrame(ventana, fg_color="#252525", corner_radius=10, border_width=1, border_color="#333333")
 marcoResumen.place(x=20, rely=0.52, anchor="w")
 
@@ -452,11 +437,11 @@ textoItinerario = customtkinter.CTkTextbox(marcoItinerario, width=215, height=17
 textoItinerario.pack(padx=12, pady=(0, 12))
 textoItinerario.configure(state="disabled")
 
+#Guarda la estacion de origen y actualiza boton
 def encontrarNombreOrigen(event):
    global nombreOrigen
    global cambioOrigen
    global listaOrigen
-   global origenEscogido
    global cambioBotonOrigen
    indice=listaOrigen.curselection()
    nombreOrigen=listaOrigen.get(indice)
@@ -464,12 +449,8 @@ def encontrarNombreOrigen(event):
    marcoOrigen.place_forget()
    textoOrigen.configure(text=nombreOrigen)
    cambioBotonOrigen=False
-   #textoOrigen.delete(0,"end")
 
-   #textoOrigen.insert(0,nombreOrigen)
-   #origenEscogido.insert(nombreOrigen)
-   #origenEscogido.pack()
-
+#Guarda estacion de destino elegida y actualiza el boton
 def encontrarNombreDestino(event):
    global nombreDestino
    global cambioDestino
@@ -484,6 +465,7 @@ def encontrarNombreDestino(event):
    textoDestino.configure(text=nombreDestino)
    cambioBotonDestino=False
 
+#Guarda hora de salida y actualiza el boton
 def encontrarHora(event):
    global horaActual
    global textoHora
@@ -496,6 +478,7 @@ def encontrarHora(event):
    textoHora.configure(text=horaActual)
    cambioBotonHora=False
 
+#Guarda minuto de salida y actualiza el boton
 def encontrarMinuto(event):
    global minutoActual
    global textoMinuto
@@ -507,9 +490,6 @@ def encontrarMinuto(event):
    marcoMinuto.place_forget()
    textoMinuto.configure(text=minutoActual)
    cambioBotonMinuto=False
-#def listaseleccionOrigen(event):
-#   marcoOrigen.place(in_=textoOrigen,relx=0,rely=1,relwidth=1)
-#   marcoOrigen.lift()
 
 
 #para poner estilo oscuro en la lista que se despliega
@@ -518,15 +498,11 @@ for lb in (listaOrigen, listaDestino, listaHora, listaMinuto):
                 selectbackground="#00B4D8", selectforeground="#FFFFFF",
                 highlightthickness=0, borderwidth=0, activestyle="none")
 
-#def listaseleccionDestino(event):
-#   marcoDestino.place(in_=textoDestino,relx=0,rely=1,relwidth=1)
-#   marcoDestino.lift()
+
 listaOrigen.bind("<<ListboxSelect>>",encontrarNombreOrigen)
 listaDestino.bind("<<ListboxSelect>>",encontrarNombreDestino)
 listaHora.bind("<<ListboxSelect>>",encontrarHora)
 listaMinuto.bind("<<ListboxSelect>>",encontrarMinuto)
-#textoOrigen.bind("<Button-1>",listaseleccionOrigen)
-#textoDestino.bind("<Button-1>",listaseleccionDestino)
- 
+
 dibujar_grafo()
 ventana.mainloop()

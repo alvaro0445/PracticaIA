@@ -1,11 +1,10 @@
 import networkx as nx
 import json
-import matplotlib.pyplot as plt
 import math
-import tkinter as tk
-from tkinter import ttk
 
-V_MAX = 70.0  # Velocidad máxima en km/h
+
+#Parámetros fisicos
+V_MAX = 70.0  # Velocidad máxima en km/h para el cálculo de la heurística
 KM_POR_GRADO_LAT = 110.783  # km por grado de latitud en Monterrey
 KM_POR_GRADO_LON = 100.355  # km por grado de longitud en Monterrey
 TIEMPO_TRANSBORDO = 2       # minutos, para todos los transbordos
@@ -14,13 +13,13 @@ TIEMPO_TRANSBORDO = 2       # minutos, para todos los transbordos
 with open('fich.json', 'r', encoding='utf-8') as archivo:
     datos = json.load(archivo)
 
-
+#Calculamos la distancia en línea recta entre dos puntos en Monterrey con una aproximación.
 def distancia_linea_recta(lat1, lon1, lat2, lon2):
-    """Aproximación plana para distancias cortas en Monterrey."""
     dy = (lat2 - lat1) * KM_POR_GRADO_LAT
     dx = (lon2 - lon1) * KM_POR_GRADO_LON
     return math.sqrt(dx**2 + dy**2)
 
+#Construimos el grafo completo sin restricciones de accesibiidad
 def construir_grafo_normal (datos_json):
     Graph = nx.Graph()
 
@@ -73,7 +72,7 @@ def construir_grafo_normal (datos_json):
                                 (vecino, linea_metro),
                                 weight=TIEMPO_TRANSBORDO)
 
-                #transbordo bus-bus
+    #transbordo bus-bus
     for nombre, info in datos_json['estaciones'].items():
         for bus_1 in info['lineas']:
             if bus_1.startswith('B'):
@@ -84,7 +83,7 @@ def construir_grafo_normal (datos_json):
     return Graph              
 
 
-
+#Construimos el grafo solo con estaciones accesibles, buses y conexiones de  "metro accesible"
 def construir_grafo_accesible(datos_json):
     Graph = nx.Graph()
 
@@ -151,6 +150,7 @@ def construir_grafo_accesible(datos_json):
 GRAFO_NORMAL =  construir_grafo_normal(datos)
 GRAFO_ACC =  construir_grafo_accesible(datos)
 
+#Calcula la ruta optima mdiante A* tomando en cuenta lieas posibles, frecuencias, accesibilidad, lluvia y hora.
 def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto, solo_accesible = True, llueve = False):
 
     if(nombre_origen == None or nombre_destino == None): return None, 0
@@ -159,6 +159,7 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
 
     grafo = GRAFO_ACC if solo_accesible else GRAFO_NORMAL
 
+    #Tiempo mínimo teórico en linea recta a velocidad maxima entre estaciones origen y destino
     def heuristica(origen, destino):
         lat_o = grafo.nodes[origen]['lat']
         lon_o = grafo.nodes[origen]['lon']
@@ -166,6 +167,8 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
         lon_d = grafo.nodes[destino]['lon']
         return distancia_linea_recta(lat_o, lon_o, lat_d, lon_d) * 60 / V_MAX
 
+    #Calcula el tiempo de espera medio (frecuencia/2) en los transbordos intermedios, segun la franja
+    #de horrarios del json. Se hace el ceil para redondea
     def espera_media(linea):
         for franja in datos_json['Lineas_horarios'][linea]:
             h_ini, m_ini = map(int, franja['inicio'].split(':'))
@@ -178,20 +181,24 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
 
         return float('inf') # Línea cerrada
 
+    #Precalclamos esperas medias
     ESPERAS= {linea: espera_media(linea) for linea in datos_json['Lineas_horarios']}
 
+    #Fucnion del coste g(n) dinamico con  la lluvia y esperas
     def peso_arista_lluvia (origen,destino, datos_arista ):
         peso = datos_arista['weight']
 
         estacion_origen, linea_origen = origen
         estacion_destino, linea_destino = destino
 
+        #Si es una arista de transbordo sumamos espera media de frecuencia
         if estacion_origen == estacion_destino:
             return peso + ESPERAS[linea_destino]
 
         if not llueve:
             return peso
 
+        #Con lluvia los tramos en autobus o entre estaciones no subterraneas (una de ella vale) se multiplican por 2 en tiempo
         if estacion_origen != estacion_destino:
             es_sub_origen = datos_json['estaciones'][estacion_origen]['es_subterranea']
             es_sub_destino = datos_json['estaciones'][estacion_destino]['es_subterranea']
@@ -201,16 +208,13 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
 
         return peso        
 
-
-    # Probamos todas las combinaciones de líneas del origen y del destino.
-    # Incluimos metro y bus, porque el grafo ahora tiene nodos de ambos.
     lineas_origen = datos_json['estaciones'][nombre_origen]['lineas']
     lineas_destino = datos_json['estaciones'][nombre_destino]['lineas']
 
     mejor_ruta = None
     mejor_coste = float('inf')
     
-
+    #Evaluamos combinaciones
     for org in lineas_origen:
 
         espera = None
@@ -248,12 +252,14 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
 
                 coste += espera
 
+                #Penalizacion de 2 minutos si se incia o termina en bus (tomamos como referencia la estacion de metro)
                 if org.startswith('B'):
                     coste += TIEMPO_TRANSBORDO
                 
                 if dest.startswith('B'): 
                     coste += TIEMPO_TRANSBORDO
 
+                #Ninguna linea del trayecto puede cerrar antes de la estimada de llegada
                 minuto_llegada = minuto_salida + coste
                 ruta_valida = True
 
@@ -274,20 +280,17 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
                 continue
 
     #calculo de cuanto queda para el siguiente
-
     if mejor_ruta is None:
         return None, float('inf')
     return mejor_ruta, mejor_coste
 
 
-
-
+#Mensaje cuando no hay ruta disponible
 def diagnostico_sin_ruta(datos_json, nombre_origen,nombre_destino,hora,minuto,solo_accesible=True):
     if nombre_origen == nombre_destino:
         return "El origen y destino elegidos son la misma estación"
 
     minuto_salida = int(hora) * 60 + int(minuto)
-    grafo = GRAFO_ACC if solo_accesible else GRAFO_NORMAL
 
     def esta_abierta(linea):
         for franja in datos_json['Lineas_horarios'][linea]:
@@ -334,6 +337,7 @@ def diagnostico_sin_ruta(datos_json, nombre_origen,nombre_destino,hora,minuto,so
     
     return "No existe conexión disponible entre estas estaciones con las opciones seleccionadas."
 
+#Reconstruye la ruta entera con las paradas quitadas en modo accesible para dibujar e imprimir el recorrido completo
 def expandir_ruta(ruta):
     if not ruta:
         return [] 
@@ -341,6 +345,8 @@ def expandir_ruta(ruta):
     ruta_completa = [ruta[0]]
     anterior = ruta[0]
 
+    #Si dos nodos consecutivos pertenecen a la misma linea pero no son vecinas en grafo normal
+    #metemos las estaciones intermedias q se han quitado
     for actual in ruta[1:]:
         if anterior[1] == actual[1] and not GRAFO_NORMAL.has_edge(anterior,actual):
             tramo_intermedio = nx.shortest_path(GRAFO_NORMAL,anterior,actual,weight='weight')
@@ -354,32 +360,7 @@ def expandir_ruta(ruta):
         anterior=actual    
     return ruta_completa 
 
-def dibujar_mapa_con_ruta(grafo,ruta, coste, origen, destino):
-    if not ruta:
-        print("No hay ruta que dibujar.")
-        return
-
-    posiciones = {nodo: (d['lon'], d['lat']) for nodo, d in grafo.nodes(data=True)}
-    etiquetas = {nodo: nodo[0] for nodo in grafo.nodes()}
-
-    plt.figure(figsize=(12, 8))
-    plt.title(f"Ruta: {origen} -> {destino} ({coste:.1f} min)")
-
-    # Grafo completo en gris
-    nx.draw(grafo, posiciones, with_labels=False, node_size=80,
-            node_color="lightgray", edge_color="lightgray")
-
-    # Ruta en rojo
-    subgrafo_ruta = grafo.subgraph(ruta)
-    nx.draw(subgrafo_ruta, posiciones, with_labels=False, node_size=150,
-            node_color="red", edge_color="red", width=2.5)
-
-    nx.draw_networkx_labels(grafo, posiciones, labels=etiquetas, font_size=7)
-
-    plt.gca().set_aspect('equal', adjustable='datalim')
-    plt.show()
-
-
+#Imprime por consola el itinerario completo que luego se plasma en la interfaz
 def imprimir_ruta(ruta, coste, solo_accesible= False):
     if not ruta:
         print("No se encontró ninguna ruta.")
@@ -388,10 +369,7 @@ def imprimir_ruta(ruta, coste, solo_accesible= False):
     ruta_mostrar = []
     
     for estacion, linea in ruta_real:
-        if solo_accesible and linea.startswith('L') and not datos['estaciones'][estacion]['es_accesible']:
-            ruta_mostrar.append((estacion, f"{linea}"))
-        else:
-            ruta_mostrar.append((estacion, linea))
+        ruta_mostrar.append((estacion, linea))
 
 
     # Si empieza en bus, indicamos que sale desde la estación hacia la parada
