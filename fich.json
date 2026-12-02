@@ -429,8 +429,8 @@
         "conexiones": [
           {"destino": "Cuauhtemoc", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 2},
           {"destino": "Fundadores", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
-          {"destino": "Fundadores", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2},
-          {"destino": "Padre Mier", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3}
+          {"destino": "Fundadores", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2}
+          
         ]
       },
 
@@ -442,7 +442,8 @@
         "conexiones": [
           {"destino": "Alameda", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "Padre Mier", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
-          {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2}
+          {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 2},
+          {"destino": "Padre Mier", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3}
         ]
       },
 
@@ -454,7 +455,7 @@
         "conexiones": [
           {"destino": "Fundadores", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
           {"destino": "General I. Zaragoza", "linea_horario": "L2", "tipo": "metro", "tiempo_base": 1},
-          {"destino": "Alameda", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3},
+          {"destino": "Fundadores", "linea_horario": "B6", "tipo": "bus", "tiempo_base": 3},
           {"destino": "General I. Zaragoza", "linea_horario": "B7", "tipo": "bus", "tiempo_base": 5}
         ]
       },

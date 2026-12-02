@@ -4,10 +4,12 @@ from tkinter import ttk,messagebox
 import customtkinter
 import json
 from busq import calcular_mejor_ruta,imprimir_ruta,GRAFO_ACC,GRAFO_NORMAL, expandir_ruta, diagnostico_sin_ruta
+
+#Cargamos datos del json
 with open('fich.json', 'r', encoding='utf-8') as archivo:
     datos = json.load(archivo)
 
-
+#Variables globales
 nombreOrigen=None
 nombreDestino=None
 nombreOrigenAnterior=None
@@ -85,31 +87,61 @@ def dibujar_grafo(ruta=None):
                x,y = coord_a_xy(est,linea)
                canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill="#999999", outline="")
                
-               
+   # Nodos y nombres del grafo
+   ajustes = {
+      "Talleres": (10, 0, "w"),
+      "San Bernabe": (7, -5, "w"),
+      "Unidad Modelo": (-7, 3, "e"),
+      "Aztlan": (6, -3, "sw"),
+      "Penitenciaria": (-7, 0, "e"),
+      "Alfonso Reyes": (7, 0, "w"),
+      "Mitras": (-7, 0, "e"),
+      "Simon Bolivar": (7, 0, "w"),
+      "Hospital": (-7, 0, "e"),
+      "Edison": (0, 5, "n"),
+      "Central": (0, -6, "s"),
+      "Sendero": (-7, 0, "e"),
+      "Santiago Tapia": (-7, 1, "e"),
+      "San Nicolas": (7, 0, "w"),
+      "Anahuac": (-7, -1, "e"),
+      "Universidad": (7, 0, "w"),
+      "Niños Heroes": (-7, 0, "e"),
+      "Regina": (7, 0, "w"),
+      "General Anaya": (-7, 0, "e"),
+      "Cuauhtemoc": (-7, 5, "ne"),
+      "Del Golfo": (0, -6, "s"),
+      "Alameda": (-7, 0, "e"),
+      "Fundadores": (-7, 0, "e"),
+      "General I. Zaragoza": (-33, -9, "sw"),
+      "Padre Mier": (-2, 7, "n"),
+      "Santa Lucia": (0, 10, "n"),
+      "Colonia Obrera": (7, 0, "w"),
+      "Felix U. Gomez": (-7, 1, "ne"),
+      "Metalúrgicos": (-7, -4, "e"),
+      "Parque Fundidora": (0, -7, "s"),
+      "Y Griega": (0, 10, "n"),
+      "Eloy Cavazos": (0, -10, "s"),
+      "Lerdo de Tejada": (0, 10, "n"),
+      "Exposicion": (0, -9, "s"),
+      "Colonia Moderna": (-7, 0, "e"),
+      "Ruiz Cortines": (7, 5, "w"),
+      "Los Angeles": (-7, -6, "e"),
+      "Hospital Metropolitano": (0, -7, "s"),
+   }
 
-         
-   #Nodos y nombres del grafo
    estaciones_dibujadas = set()
-   cont = 0 #contador para mover donde sale el nombre
-   
    for est, linea in grafo.nodes():
       if est in estaciones_dibujadas:
          continue
       estaciones_dibujadas.add(est)
-      x, y = coord_a_xy(est,linea)
+      x, y = coord_a_xy(est, linea)
+
+      dx, dy, ancla = ajustes.get(est, (0, -8, "s"))
+      canvas.create_text(x + dx, y + dy, text=est, fill="#EEEEEE", font=("Segoe UI", 8, "bold"), anchor=ancla)
+      canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#00B4D8", outline="#FFFFFF", width=1)            
 
 
-      #y_aux = y + 8 if cont % 2 == 0 else y - 8
-      if cont % 2 == 0:
-         y_aux = y - 7
-         x_aux=x - 15
-      else:
-         y_aux = y + 7
-         x_aux= x + 15
-      canvas.create_text(x_aux, y_aux, text=est, fill="#EEEEEE", font=("Segoe UI", 9, "bold"))
-      canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#00B4D8", outline="#FFFFFF", width=1)
-      cont = cont+1
-   #Ruta calculada
+   
    if ruta:
       ruta_completa = expandir_ruta(ruta)
       for i in range(len(ruta_completa) - 1):
