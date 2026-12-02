@@ -176,21 +176,11 @@ def calculo():
 
          messagebox.showinfo("Tiempo de ruta",f"El trayecto de {nombreOrigen} a {nombreDestino} va a tardar {coste} minutos. Se estima la hora de llegada a {horaLlegada}:{minutoLlegada}")
       
+         resumenTrayecto.configure(text=f"Trayecto: {nombreOrigen} → {nombreDestino}")
          resumenHoraLlegada.configure(text=f"Hora de Llegada: {horaLlegada}:{minutoLlegada}")
          resumenHoraSalida.configure(text=f"Hora de Salida: {horaActual}:{minutoActual}")
          resumenTiempo.configure(text=f"Tiempo: {coste} minutos")
-         nombreOrigen="Selecciona Origen"
-         textoOrigen.configure(text=nombreOrigen)
-         cambioOrigen=False
-         nombreDestino="Selecciona Destino"
-         textoDestino.configure(text=nombreDestino)
-         cambioDestino=False
-         horaActual="Hora"
-         textoHora.configure(text=horaActual)
-         cambioHora=False
-         minutoActual="Minuto"
-         textoMinuto.configure(text=minutoActual)
-         cambioMinuto=False
+
 
 def mapa_amplio():
    ventana_mapa = tk.Toplevel(ventana)
@@ -282,7 +272,7 @@ textoDestino.grid_propagate(False)
 opciones = tk.Frame(ventana)
 opciones.configure(bg="#1e1e1e")
 opciones.pack(pady=(20,0))
-tk.Label(opciones,text="Hora de salida",font=("Segoe UI",16),bg="#1e1e1e",fg="#ffffff").grid(row=0,sticky="w",padx=10)
+tk.Label(opciones,text="Hora de salida",font=("Segoe UI",16),bg="#1e1e1e",fg="#ffffff").grid(row=0,column=0, columnspan=3,sticky="w",padx=10)
 #textoHora=ttk.Entry(opciones,width="25",font=("Arial",10,"bold"))
 #textoHora.grid(row=1,column=0,padx=10,pady=(0,5))
 
@@ -292,10 +282,10 @@ textoHora= customtkinter.CTkButton(opciones, text="Hora", font=("Segoe UI", 14, 
 textoHora.grid(row=1,column=0,padx=10,pady=(0,5))
 textoHora.grid_propagate(False)
 
-tk.Label(opciones,text=":",font=("Segoe UI",16),bg="#1e1e1e",fg="#ffffff").grid(row=1,column=1,sticky="w",padx=1)
+tk.Label(opciones,text=":",font=("Segoe UI",16),bg="#1e1e1e",fg="#ffffff").grid(row=1,column=1,sticky="w",padx=2)
 
 textoMinuto = customtkinter.CTkButton(opciones, text="Minuto", font=("Segoe UI", 14, "bold"), fg_color="#2B2B2B", hover_color="#3A3A3A", width=80, corner_radius=8, command=listaseleccionMinuto)
-textoMinuto.grid(row=1,column=2,padx=10,pady=(0,5))
+textoMinuto.grid(row=1,column=2,padx=(4, 10), pady=(0, 5))
 textoMinuto.grid_propagate(False)
 
 accesible = tk.BooleanVar()
@@ -380,12 +370,14 @@ marcoResumen.place(x=20, rely=0.68, anchor="w")
 
 customtkinter.CTkLabel(marcoResumen, text="Resumen", font=("Segoe UI", 18, "bold"), text_color="#00B4D8").grid(row=0, column=1, sticky="w", padx=15, pady=(10,5))
 
+resumenTrayecto = customtkinter.CTkLabel(marcoResumen, text="Trayecto: -", font=("Segoe UI", 13, "bold"), text_color="#E0E0E0", wraplength=215, justify="left")
+resumenTrayecto.grid(row=1, column=1, sticky="w", padx=15, pady=2)
 resumenHoraSalida = customtkinter.CTkLabel(marcoResumen, text="Hora de Salida:", font=("Segoe UI", 14), text_color="#FFFFFF")
-resumenHoraSalida.grid(row=1, column=1, sticky="w", padx=15, pady=2)
+resumenHoraSalida.grid(row=2, column=1, sticky="w", padx=15, pady=2)
 resumenHoraLlegada = customtkinter.CTkLabel(marcoResumen, text="Hora de Llegada:", font=("Segoe UI", 14), text_color="#FFFFFF")
-resumenHoraLlegada.grid(row=2, column=1, sticky="w", padx=15, pady=2)
+resumenHoraLlegada.grid(row=3, column=1, sticky="w", padx=15, pady=2)
 resumenTiempo = customtkinter.CTkLabel(marcoResumen, text="Tiempo:", font=("Segoe UI", 14), text_color="#FFFFFF")
-resumenTiempo.grid(row=3, column=1, sticky="w", padx=15, pady=(2,10))
+resumenTiempo.grid(row=4, column=1, sticky="w", padx=15, pady=(2,10))
 
 def encontrarNombreOrigen(event):
    global nombreOrigen

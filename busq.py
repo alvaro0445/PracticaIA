@@ -166,13 +166,31 @@ def calcular_mejor_ruta(datos_json, nombre_origen, nombre_destino, hora, minuto,
         lon_d = grafo.nodes[destino]['lon']
         return distancia_linea_recta(lat_o, lon_o, lat_d, lon_d) * 60 / V_MAX
 
+    def espera_media(linea):
+        for franja in datos_json['Lineas_horarios'][linea]:
+            h_ini, m_ini = map(int, franja['inicio'].split(':'))
+            h_fin, m_fin = map(int, franja['fin'].split(':'))
+            inicio = h_ini * 60 + m_ini
+            fin = h_fin * 60 + m_fin
+
+            if inicio <= minuto_salida < fin:
+                return math.ceil(franja['frecuencia_min'] / 2)
+
+        return float('inf') # Línea cerrada
+
+    ESPERAS= {linea: espera_media(linea) for linea in datos_json['Lineas_horarios']}
+
     def peso_arista_lluvia (origen,destino, datos_arista ):
         peso = datos_arista['weight']
-        if not llueve:
-            return peso
 
         estacion_origen, linea_origen = origen
         estacion_destino, linea_destino = destino
+
+        if estacion_origen == estacion_destino:
+            return peso + ESPERAS[linea_destino]
+
+        if not llueve:
+            return peso
 
         if estacion_origen != estacion_destino:
             es_sub_origen = datos_json['estaciones'][estacion_origen]['es_subterranea']
